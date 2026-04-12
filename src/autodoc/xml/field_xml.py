@@ -115,3 +115,13 @@ def build_styleref_field(level: int) -> etree._Element:
     """
     instruction = f' STYLEREF {level} \\s '
     return build_field_simple(instruction)
+
+
+def build_xe_field(entry: str) -> etree._Element:
+    """Build an XE (index entry) field."""
+    return build_field_simple(f' XE "{entry}" ')
+
+
+def build_index_field() -> list[etree._Element]:
+    """Build an INDEX field."""
+    return build_field_complex(' INDEX \\h "A" \\c "2" ')

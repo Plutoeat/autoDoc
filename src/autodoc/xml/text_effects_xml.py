@@ -68,3 +68,22 @@ def apply_east_asian_font(rpr: etree._Element, font_name: str) -> None:
 def apply_double_strikethrough(rpr: etree._Element) -> None:
     """Add double strikethrough to run properties."""
     set_val(rpr, 'w:dstrike', 'true')
+
+
+def apply_emphasis_mark(rpr: etree._Element, mark_type: str) -> None:
+    """Add emphasis mark. mark_type: dot/comma/circle/underDot"""
+    sub_element(rpr, 'w:em', {qn('w:val'): mark_type})
+
+
+def apply_ligatures(rpr: etree._Element, ligature_type: str) -> None:
+    """Add ligature setting. Requires w14 namespace."""
+    from autodoc.xml.namespaces import NSMAP
+    w14 = NSMAP.get('w14', '')
+    if w14:
+        elem = sub_element(rpr, 'w14:ligatures')
+        elem.set(f'{{{w14}}}val', ligature_type)
+
+
+def apply_rtl(rpr: etree._Element) -> None:
+    """Set right-to-left text direction on run."""
+    sub_element(rpr, 'w:rtl')

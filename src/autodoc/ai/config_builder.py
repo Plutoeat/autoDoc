@@ -11,6 +11,8 @@ from autodoc.schema.models import (
     ListBlock, BreakBlock, SectionBlock, TocInsertBlock, MarginsConfig,
     FootnoteBlock, EndnoteBlock, HyperlinkBlock, TextBoxBlock, CommentBlock,
     DocumentProperties, PageBackgroundConfig,
+    MailMergeFieldBlock, FormFieldBlock, IndexEntryBlock, IndexInsertBlock,
+    ShapeBlock, ContentControlBlock, RevisionBlock, BibliographyInsertBlock,
 )
 
 # Map tool names to content block model classes
@@ -28,6 +30,13 @@ BLOCK_TYPE_MAP = {
     "add_hyperlink": HyperlinkBlock,
     "add_textbox": TextBoxBlock,
     "add_comment": CommentBlock,
+    "add_mail_merge": MailMergeFieldBlock,
+    "add_form_field": FormFieldBlock,
+    "add_index_entry": IndexEntryBlock,
+    "add_shape": ShapeBlock,
+    "add_content_control": ContentControlBlock,
+    "add_revision": RevisionBlock,
+    "add_bibliography": BibliographyInsertBlock,
 }
 
 
@@ -90,6 +99,9 @@ class ConfigBuilder:
             elif name == "add_toc_insert":
                 self._content.append(TocInsertBlock())
                 return "OK: TOC insert point added"
+            elif name == "add_index_insert":
+                self._content.append(IndexInsertBlock())
+                return "OK: index insert point added"
             elif name in BLOCK_TYPE_MAP:
                 block_cls = BLOCK_TYPE_MAP[name]
                 block = block_cls.model_validate(arguments)

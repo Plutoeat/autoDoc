@@ -160,6 +160,14 @@ class StyleBuilder(BaseBuilder):
         if font_config.double_strikethrough:
             text_effects_xml.apply_double_strikethrough(rpr)
 
+        # Emphasis mark / Ligatures / RTL
+        if font_config.emphasis_mark:
+            text_effects_xml.apply_emphasis_mark(rpr, font_config.emphasis_mark)
+        if font_config.ligatures:
+            text_effects_xml.apply_ligatures(rpr, font_config.ligatures)
+        if font_config.rtl:
+            text_effects_xml.apply_rtl(rpr)
+
     def _apply_paragraph_format(self, style, fmt: ParagraphFormatConfig,
                                 font_config: FontConfig | None = None) -> None:
         """Apply paragraph formatting to a style."""

@@ -12,6 +12,8 @@ from autodoc.schema.models import (
     ListBlock, BreakBlock, SectionBlock,
     FootnoteBlock, EndnoteBlock, HyperlinkBlock, TextBoxBlock, CommentBlock,
     DocumentProperties, PageBackgroundConfig,
+    MailMergeFieldBlock, FormFieldBlock, IndexEntryBlock, ShapeBlock,
+    ContentControlBlock, RevisionBlock, BibliographyInsertBlock,
 )
 
 
@@ -81,11 +83,26 @@ def _build_content_tools() -> list[dict]:
         _make_tool("add_hyperlink", "添加超链接（外部URL或内部书签）", HyperlinkBlock),
         _make_tool("add_textbox", "添加浮动文本框", TextBoxBlock),
         _make_tool("add_comment", "添加批注", CommentBlock),
+        _make_tool("add_mail_merge", "添加邮件合并域", MailMergeFieldBlock),
+        _make_tool("add_form_field", "添加表单域（文本/复选/下拉）", FormFieldBlock),
+        _make_tool("add_index_entry", "添加索引标记", IndexEntryBlock),
+        _make_tool("add_shape", "添加基本形状（矩形/椭圆/箭头等）", ShapeBlock),
+        _make_tool("add_content_control", "添加内容控件（SDT）", ContentControlBlock),
+        _make_tool("add_revision", "添加修订标记（插入/删除）", RevisionBlock),
+        _make_tool("add_bibliography", "添加参考文献列表", BibliographyInsertBlock),
         {
             "type": "function",
             "function": {
                 "name": "add_toc_insert",
                 "description": "在当前位置插入目录",
+                "parameters": {"type": "object", "properties": {}, "required": []},
+            }
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "add_index_insert",
+                "description": "在当前位置插入索引",
                 "parameters": {"type": "object", "properties": {}, "required": []},
             }
         },

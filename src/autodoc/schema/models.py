@@ -26,6 +26,7 @@ class ColumnsConfig(BaseModel):
     count: int = 1
     spacing: float = 1.27
     equal_width: bool = True
+    balance: bool = False
     widths: list[float] | None = None
     separator: bool = False
 
@@ -51,6 +52,8 @@ class BorderSetConfig(BaseModel):
     bottom: BorderConfig | None = None
     left: BorderConfig | None = None
     right: BorderConfig | None = None
+    tl_to_br: BorderConfig | None = None  # top-left to bottom-right diagonal
+    tr_to_bl: BorderConfig | None = None  # top-right to bottom-left diagonal
 
 
 class PageConfig(BaseModel):
@@ -100,6 +103,9 @@ class FontConfig(BaseModel):
     small_caps: bool = False
     all_caps: bool = False
     hidden: bool = False
+    emphasis_mark: str | None = None  # dot/comma/circle/underDot
+    ligatures: str | None = None  # none/standard/contextual/all
+    rtl: bool = False
 
 
 class TabStopConfig(BaseModel):
@@ -137,6 +143,10 @@ class ParagraphFormatConfig(BaseModel):
     borders: ParagraphBordersConfig | None = None
     shading: str | None = None
     tab_stops: list[TabStopConfig] | None = None
+    drop_cap: str | None = None  # drop/margin
+    drop_cap_lines: int = 3
+    suppress_hyphenation: bool = False
+    bidi: bool = False
 
 
 class ListLevelConfig(BaseModel):
@@ -182,6 +192,14 @@ class CrossRefConfig(BaseModel):
     display_text: str = ""  # What to show (if empty, shows bookmark content)
 
 
+class RubyConfig(BaseModel):
+    """Phonetic guide (拼音/注音) configuration."""
+    base_text: str
+    ruby_text: str
+    ruby_size: float = 0.5  # relative size
+    ruby_align: str = "center"  # center/left/right/distribute
+
+
 class RunConfig(BaseModel):
     """A single text run inside a paragraph."""
     text: str = ""
@@ -190,6 +208,7 @@ class RunConfig(BaseModel):
     bookmark: BookmarkConfig | None = None  # Place a bookmark here
     cross_ref: CrossRefConfig | None = None  # Insert cross-reference
     url: str | None = None  # Make this run a hyperlink
+    ruby: RubyConfig | None = None
 
 
 class CaptionConfig(BaseModel):
@@ -261,6 +280,7 @@ class ImageBlock(BaseModel):
     alt_text: str | None = None
     border: BorderConfig | None = None
     caption: CaptionConfig | None = None
+    effects: "ImageEffectsConfig | None" = None
 
 
 class CellConfig(BaseModel):
@@ -419,6 +439,103 @@ class PageBackgroundConfig(BaseModel):
     watermark_rotation: int = -45
 
 
+class GlowConfig(BaseModel):
+    """Glow effect for images."""
+    radius: float = 6.0  # pt
+    color: str = "FFC000"
+    alpha: float = 0.4  # 0-1
+
+
+class ImageEffectsConfig(BaseModel):
+    """Visual effects for images."""
+    glow: GlowConfig | None = None
+    soft_edge: float | None = None  # radius in pt
+    reflection: bool = False
+
+
+class MailMergeFieldBlock(BaseModel):
+    """Mail merge field."""
+    type: Literal["mail_merge"] = "mail_merge"
+    field_name: str
+    display_text: str = ""
+
+
+class FormFieldBlock(BaseModel):
+    """Form field (text input, checkbox, dropdown)."""
+    type: Literal["form_field"] = "form_field"
+    field_type: str = "text"  # text/checkbox/dropdown
+    name: str = ""
+    default: str = ""
+    options: list[str] = []  # for dropdown
+
+
+class IndexEntryBlock(BaseModel):
+    """Index entry marker."""
+    type: Literal["index_entry"] = "index_entry"
+    text: str  # visible text
+    entry: str  # index entry text
+    sub_entry: str | None = None
+
+
+class IndexInsertBlock(BaseModel):
+    """Insert index at current position."""
+    type: Literal["index_insert"] = "index_insert"
+
+
+class ShapeBlock(BaseModel):
+    """Basic shape (rectangle, ellipse, arrow, etc.)."""
+    type: Literal["shape"] = "shape"
+    shape_type: str = "rect"  # rect/roundRect/ellipse/triangle/diamond/arrow/line/star5
+    width: float = 5.0  # cm
+    height: float = 3.0  # cm
+    text: str = ""
+    fill_color: str | None = None  # hex
+    border: BorderConfig | None = None
+    position: ImagePositionConfig | None = None
+    font: FontConfig | None = None
+
+
+class ContentControlBlock(BaseModel):
+    """Structured Document Tag (content control)."""
+    type: Literal["content_control"] = "content_control"
+    sdt_type: str = "plain_text"  # rich_text/plain_text/date/dropdown
+    tag: str = ""
+    title: str = ""
+    text: str = ""
+    options: list[str] = []  # for dropdown type
+    date_format: str | None = None  # for date type
+
+
+class RevisionBlock(BaseModel):
+    """Track change revision marker."""
+    type: Literal["revision"] = "revision"
+    revision_type: str = "insert"  # insert/delete
+    text: str = ""
+    author: str = ""
+    date: str | None = None
+
+
+class BibliographyEntryConfig(BaseModel):
+    """A single bibliography source entry."""
+    tag: str  # unique identifier
+    source_type: str = "Book"  # Book/JournalArticle/ConferenceProceedings/etc
+    title: str = ""
+    author: str = ""
+    year: str = ""
+    publisher: str | None = None
+    journal: str | None = None
+    volume: str | None = None
+    pages: str | None = None
+    url: str | None = None
+
+
+class BibliographyInsertBlock(BaseModel):
+    """Insert bibliography at current position."""
+    type: Literal["bibliography_insert"] = "bibliography_insert"
+    entries: list[BibliographyEntryConfig] = []
+    style: str | None = None  # paragraph style for entries
+
+
 # Discriminated union of all content block types
 ContentBlock = Annotated[
     Union[
@@ -436,6 +553,14 @@ ContentBlock = Annotated[
         HyperlinkBlock,
         TextBoxBlock,
         CommentBlock,
+        MailMergeFieldBlock,
+        FormFieldBlock,
+        IndexEntryBlock,
+        IndexInsertBlock,
+        ShapeBlock,
+        ContentControlBlock,
+        RevisionBlock,
+        BibliographyInsertBlock,
     ],
     Field(discriminator="type"),
 ]
@@ -587,3 +712,8 @@ class DocumentConfig(BaseModel):
 
     version: str = "1.0"
     document: DocumentSpec
+
+
+# Rebuild models with forward references
+RunConfig.model_rebuild()
+ImageBlock.model_rebuild()

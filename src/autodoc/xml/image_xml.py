@@ -64,6 +64,7 @@ def build_image_drawing(r_id: str, config) -> "etree._Element":
         crop = _get(config, 'crop', None)
         rotation = _get(config, 'rotation', None)
         border = _get(config, 'border', None)
+        effects = _get(config, 'effects', None)
 
         return build_anchor_drawing(
             r_id=r_id,
@@ -83,6 +84,7 @@ def build_image_drawing(r_id: str, config) -> "etree._Element":
             crop=crop,
             rotation_degrees=rotation,
             border=border,
+            effects=effects,
         )
     else:
         # Inline placement

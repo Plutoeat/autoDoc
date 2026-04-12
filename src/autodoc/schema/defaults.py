@@ -16,3 +16,16 @@ DEFAULT_MARGINS = {
     "header_distance": 1.5,
     "footer_distance": 1.25,
 }
+
+TABLE_STYLE_PRESETS = {
+    "网格": "Table Grid",
+    "简约": "Light List",
+    "浅色": "Light Shading",
+    "中等": "Medium Shading 1",
+    "深色": "Dark List",
+    "grid": "Table Grid",
+    "light_list": "Light List",
+    "light_shading": "Light Shading",
+    "medium": "Medium Shading 1",
+    "dark": "Dark List",
+}

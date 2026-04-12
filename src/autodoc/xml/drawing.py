@@ -193,7 +193,8 @@ def build_anchor_drawing(r_id: str, width_emu: int, height_emu: int,
                          transparency: float | None = None,
                          crop: dict | None = None,
                          rotation_degrees: float | None = None,
-                         border: dict | None = None) -> etree._Element:
+                         border: dict | None = None,
+                         effects: dict | None = None) -> etree._Element:
     """Build <w:drawing><wp:anchor>...</wp:anchor></w:drawing> for a floating image.
 
     Args:
@@ -219,6 +220,8 @@ def build_anchor_drawing(r_id: str, width_emu: int, height_emu: int,
         crop: Dict with keys left, right, top, bottom (percentages 0-100).
         rotation_degrees: Rotation in degrees, converted to 60000ths for rot attribute.
         border: Dict with style, width (pt), color for a:ln element on pic:spPr.
+        effects: Dict with optional keys 'glow', 'soft_edge', 'reflection' for
+                 DrawingML effect list on the picture.
 
     Returns:
         A <w:drawing> element containing a <wp:anchor> child with the full
@@ -287,5 +290,40 @@ def build_anchor_drawing(r_id: str, width_emu: int, height_emu: int,
         rotation_degrees=rotation_degrees, border=border,
     )
     anchor.append(graphic)
+
+    # Effects list (applied to the pic:spPr inside the graphic)
+    if effects:
+        # Find pic:spPr element to append effectLst
+        pic_elem = graphic.find('.//' + qn('pic:spPr'))
+        if pic_elem is not None:
+            effect_lst = sub_element(pic_elem, 'a:effectLst')
+
+            glow = effects.get('glow')
+            if glow:
+                glow_elem = sub_element(effect_lst, 'a:glow', {
+                    'rad': str(glow.get('radius', 228600)),
+                })
+                glow_clr = sub_element(glow_elem, 'a:srgbClr', {
+                    'val': glow.get('color', 'FF0000'),
+                })
+                sub_element(glow_clr, 'a:alpha', {
+                    'val': str(glow.get('alpha', 40000)),
+                })
+
+            soft_edge = effects.get('soft_edge')
+            if soft_edge:
+                sub_element(effect_lst, 'a:softEdge', {
+                    'rad': str(soft_edge.get('radius', 63500)),
+                })
+
+            reflection = effects.get('reflection')
+            if reflection:
+                sub_element(effect_lst, 'a:reflection', {
+                    'blurRad': str(reflection.get('blur_radius', 6350)),
+                    'stA': str(reflection.get('start_alpha', 50000)),
+                    'endA': str(reflection.get('end_alpha', 300)),
+                    'endPos': str(reflection.get('end_pos', 55500)),
+                    'dir': str(reflection.get('direction', 5400000)),
+                })
 
     return drawing

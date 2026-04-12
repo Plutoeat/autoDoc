@@ -46,8 +46,32 @@ class ParagraphBuilder(BaseBuilder):
                     bm_start = build_bookmark_start(run_cfg.bookmark.name, bookmark_id)
                     p_elem.append(bm_start)
 
+                # --- Ruby annotation (replaces normal run) ---
+                if run_cfg.ruby:
+                    ruby_cfg = run_cfg.ruby
+                    from lxml import etree
+                    from autodoc.xml.helpers import make_element
+                    ruby_elem = make_element('w:ruby')
+                    # Ruby properties
+                    ruby_pr = sub_element(ruby_elem, 'w:rubyPr')
+                    set_val(ruby_pr, 'w:rubyAlign', ruby_cfg.ruby_align)
+                    set_val(ruby_pr, 'w:hps', str(int(ruby_cfg.ruby_size * 20)))
+                    # Ruby text (rt)
+                    rt = sub_element(ruby_elem, 'w:rt')
+                    rt_r = sub_element(rt, 'w:r')
+                    rt_t = sub_element(rt_r, 'w:t')
+                    rt_t.text = ruby_cfg.ruby_text
+                    # Ruby base (rubyBase)
+                    rb = sub_element(ruby_elem, 'w:rubyBase')
+                    rb_r = sub_element(rb, 'w:r')
+                    rb_t = sub_element(rb_r, 'w:t')
+                    rb_t.text = ruby_cfg.base_text
+                    # Wrap in a run
+                    wrapper_r = make_element('w:r')
+                    wrapper_r.append(ruby_elem)
+                    p_elem.append(wrapper_r)
                 # --- Cross-reference (replaces normal run) ---
-                if run_cfg.cross_ref:
+                elif run_cfg.cross_ref:
                     ref_elements = build_cross_reference(
                         run_cfg.cross_ref.bookmark_name,
                         run_cfg.cross_ref.display_text,
@@ -196,6 +220,32 @@ class ParagraphBuilder(BaseBuilder):
             shd = border_xml.build_shading(fmt.shading)
             ppr.append(shd)
 
+        # Drop cap
+        if fmt.drop_cap:
+            ppr = paragraph._element.find(qn('w:pPr'))
+            if ppr is None:
+                ppr = sub_element(paragraph._element, 'w:pPr')
+            frame_attrib = {
+                qn('w:dropCap'): fmt.drop_cap,
+                qn('w:lines'): str(fmt.drop_cap_lines),
+                qn('w:wrap'): 'around',
+            }
+            sub_element(ppr, 'w:framePr', frame_attrib)
+
+        # Suppress hyphenation
+        if fmt.suppress_hyphenation:
+            ppr = paragraph._element.find(qn('w:pPr'))
+            if ppr is None:
+                ppr = sub_element(paragraph._element, 'w:pPr')
+            sub_element(ppr, 'w:suppressAutoHyphens')
+
+        # Bidi
+        if fmt.bidi:
+            ppr = paragraph._element.find(qn('w:pPr'))
+            if ppr is None:
+                ppr = sub_element(paragraph._element, 'w:pPr')
+            sub_element(ppr, 'w:bidi')
+
         # Tab stops
         if fmt.tab_stops:
             ppr = paragraph._element.find(qn('w:pPr'))
@@ -310,3 +360,11 @@ class ParagraphBuilder(BaseBuilder):
             text_effects_xml.apply_hidden(rpr)
         if font_config.double_strikethrough:
             text_effects_xml.apply_double_strikethrough(rpr)
+
+        # Emphasis mark / Ligatures / RTL
+        if font_config.emphasis_mark:
+            text_effects_xml.apply_emphasis_mark(rpr, font_config.emphasis_mark)
+        if font_config.ligatures:
+            text_effects_xml.apply_ligatures(rpr, font_config.ligatures)
+        if font_config.rtl:
+            text_effects_xml.apply_rtl(rpr)

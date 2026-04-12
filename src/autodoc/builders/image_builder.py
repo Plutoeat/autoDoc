@@ -101,6 +101,29 @@ class ImageBuilder(BaseBuilder):
                 'color': config.border.color,
             }
 
+        if getattr(config, 'effects', None):
+            effects_dict = {}
+            if getattr(config.effects, 'glow', None):
+                effects_dict['glow'] = {
+                    'radius': getattr(config.effects.glow, 'radius', 228600),
+                    'color': getattr(config.effects.glow, 'color', 'FF0000'),
+                    'alpha': getattr(config.effects.glow, 'alpha', 40000),
+                }
+            if getattr(config.effects, 'soft_edge', None):
+                effects_dict['soft_edge'] = {
+                    'radius': getattr(config.effects.soft_edge, 'radius', 63500),
+                }
+            if getattr(config.effects, 'reflection', None):
+                effects_dict['reflection'] = {
+                    'blur_radius': getattr(config.effects.reflection, 'blur_radius', 6350),
+                    'start_alpha': getattr(config.effects.reflection, 'start_alpha', 50000),
+                    'end_alpha': getattr(config.effects.reflection, 'end_alpha', 300),
+                    'end_pos': getattr(config.effects.reflection, 'end_pos', 55500),
+                    'direction': getattr(config.effects.reflection, 'direction', 5400000),
+                }
+            if effects_dict:
+                pos_config['effects'] = effects_dict
+
         if position:
             pos_config['position'] = {
                 'pos_h': position.horizontal,

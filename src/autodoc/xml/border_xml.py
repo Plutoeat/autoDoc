@@ -103,8 +103,13 @@ def build_cell_borders(config: dict) -> etree._Element:
     Returns:
         <w:tcBorders> element with border children.
     """
-    return _build_borders_container('w:tcBorders', config,
+    tc_borders = _build_borders_container('w:tcBorders', config,
                                     ['top', 'left', 'bottom', 'right'])
+    if config.get("tl_to_br"):
+        tc_borders.append(build_border_element("w:tl2br", **config["tl_to_br"]))
+    if config.get("tr_to_bl"):
+        tc_borders.append(build_border_element("w:tr2bl", **config["tr_to_bl"]))
+    return tc_borders
 
 
 def build_page_borders(config: dict) -> etree._Element:

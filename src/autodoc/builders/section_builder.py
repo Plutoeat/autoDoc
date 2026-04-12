@@ -117,6 +117,12 @@ class SectionBuilder(BaseBuilder):
 
         sub_element(sect_pr, 'w:cols', attrib)
 
+        # Balance columns: set section type to "continuous" so Word balances them
+        if columns_config.balance:
+            for old in sect_pr.findall(qn('w:type')):
+                sect_pr.remove(old)
+            set_val(sect_pr, 'w:type', 'continuous')
+
     def _apply_page_borders(self, section, borders_config) -> None:
         """Apply page borders via XML."""
         sect_pr = section._sectPr

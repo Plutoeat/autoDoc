@@ -10,6 +10,7 @@ NSMAP = {
     'v': 'urn:schemas-microsoft-com:vml',
     'm': 'http://schemas.openxmlformats.org/officeDocument/2006/math',
     'mc': 'http://schemas.openxmlformats.org/markup-compatibility/2006',
+    'w14': 'http://schemas.microsoft.com/office/word/2010/wordprocessingML',
     'wps': 'http://schemas.microsoft.com/office/word/2010/wordprocessingShape',
     'o': 'urn:schemas-microsoft-com:office:office',
     'xml': 'http://www.w3.org/XML/1998/namespace',

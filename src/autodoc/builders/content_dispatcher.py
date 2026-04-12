@@ -19,6 +19,12 @@ from autodoc.builders.footnote_builder import FootnoteBuilder
 from autodoc.builders.hyperlink_builder import HyperlinkBuilder
 from autodoc.builders.textbox_builder import TextBoxBuilder
 from autodoc.builders.comment_builder import CommentBuilder
+from autodoc.builders.form_field_builder import FormFieldBuilder
+from autodoc.builders.index_builder import IndexBuilder
+from autodoc.builders.shape_builder import ShapeBuilder
+from autodoc.builders.sdt_builder import SDTBuilder
+from autodoc.builders.revision_builder import RevisionBuilder
+from autodoc.builders.bibliography_builder import BibliographyBuilder
 
 
 class ContentDispatcher(BaseBuilder):
@@ -37,6 +43,12 @@ class ContentDispatcher(BaseBuilder):
         self._hyperlink_builder = HyperlinkBuilder()
         self._textbox_builder = TextBoxBuilder()
         self._comment_builder = CommentBuilder()
+        self._form_field_builder = FormFieldBuilder()
+        self._index_builder = IndexBuilder()
+        self._shape_builder = ShapeBuilder()
+        self._sdt_builder = SDTBuilder()
+        self._revision_builder = RevisionBuilder()
+        self._bibliography_builder = BibliographyBuilder()
 
     def dispatch(self, context: BuildContext, block) -> None:
         """Dispatch a content block to its appropriate builder.
@@ -89,6 +101,27 @@ class ContentDispatcher(BaseBuilder):
 
         elif block_type == "comment":
             self._comment_builder.build(context, block)
+
+        elif block_type == "form_field":
+            self._form_field_builder.build(context, block)
+
+        elif block_type == "index_entry":
+            self._index_builder.build_entry(context, block)
+
+        elif block_type == "index_insert":
+            self._index_builder.build_index(context, block)
+
+        elif block_type == "shape":
+            self._shape_builder.build(context, block)
+
+        elif block_type == "content_control":
+            self._sdt_builder.build(context, block)
+
+        elif block_type == "revision":
+            self._revision_builder.build(context, block)
+
+        elif block_type == "bibliography_insert":
+            self._bibliography_builder.build(context, block)
 
     def _build_heading(self, context: BuildContext, block: HeadingBlock) -> None:
         """Build a heading using ParagraphBuilder with heading style.
