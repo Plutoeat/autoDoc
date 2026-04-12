@@ -1,0 +1,316 @@
+version: "1.0"
+
+document:
+  type: custom
+  metadata:
+    title: "关于加强网络安全管理工作的通知"
+    doc_number: "国信办发〔2026〕15号"
+
+  page:
+    size: A4
+    orientation: portrait
+    margins:
+      top: 3.7
+      bottom: 3.5
+      left: 2.8
+      right: 2.6
+      header_distance: 2.0
+      footer_distance: 1.8
+
+  cover:
+    show_header: false
+    show_footer: false
+    page_break_after: true
+    elements:
+      - type: spacer
+        height: 6.0
+      - type: line
+        width: 16.0
+        style: single
+        weight: 3.0
+        color: "FF0000"
+        alignment: center
+      - type: spacer
+        height: 1.0
+      - type: text
+        text: "国家互联网信息办公室文件"
+        alignment: center
+        font:
+          cn: "方正小标宋简体"
+          size: "一号"
+          bold: true
+          color: "FF0000"
+          spacing: 4.0
+        spacing_after: 12
+      - type: line
+        width: 16.0
+        style: single
+        weight: 3.0
+        color: "FF0000"
+        alignment: center
+      - type: spacer
+        height: 2.0
+      - type: text
+        text: "国信办发〔2026〕15号"
+        alignment: center
+        font:
+          cn: "仿宋"
+          size: "三号"
+          color: "000000"
+        spacing_after: 36
+      - type: text
+        text: "关于加强网络安全管理工作的通知"
+        alignment: center
+        font:
+          cn: "方正小标宋简体"
+          size: "二号"
+          bold: true
+          color: "000000"
+        spacing_before: 12
+        spacing_after: 12
+
+  header:
+    default:
+      content:
+        - type: paragraph
+          text: "国家互联网信息办公室文件"
+          style: Normal
+          alignment: center
+          runs:
+            - text: "国家互联网信息办公室文件"
+              font:
+                cn: "仿宋"
+                size: "四号"
+                color: "FF0000"
+    border:
+      style: single
+      width: 1.0
+      color: "FF0000"
+      spacing: 1
+
+  footer:
+    default:
+      content:
+        - type: paragraph
+          text: ""
+          style: Normal
+          alignment: center
+          runs:
+            - text: "— "
+              font:
+                cn: "仿宋"
+                size: "四号"
+            - text: "PAGE"
+              type: page_number
+              font:
+                cn: "仿宋"
+                size: "四号"
+            - text: " —"
+              font:
+                cn: "仿宋"
+                size: "四号"
+
+  styles:
+    - name: "公文标题"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "方正小标宋简体"
+        size: "二号"
+        bold: true
+        color: "000000"
+      paragraph:
+        alignment: "居中"
+        space_before: 36
+        space_after: 24
+        line_spacing_rule: "固定值"
+        line_spacing: 36
+        keep_with_next: true
+
+    - name: "公文一级标题"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "黑体"
+        size: "三号"
+        bold: true
+        color: "000000"
+      paragraph:
+        alignment: "左对齐"
+        first_line_indent: 2
+        space_before: 18
+        space_after: 12
+        line_spacing_rule: "固定值"
+        line_spacing: 30
+        keep_with_next: true
+
+    - name: "公文正文"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "仿宋"
+        size: "三号"
+        color: "000000"
+      paragraph:
+        alignment: "两端对齐"
+        first_line_indent: 2
+        space_before: 0
+        space_after: 0
+        line_spacing_rule: "固定值"
+        line_spacing: 30
+
+    - name: "发文字号"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "仿宋"
+        size: "三号"
+        color: "000000"
+      paragraph:
+        alignment: "居中"
+        space_before: 12
+        space_after: 24
+        line_spacing_rule: "固定值"
+        line_spacing: 30
+
+    - name: "主送机关"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "仿宋"
+        size: "三号"
+        color: "000000"
+      paragraph:
+        alignment: "左对齐"
+        first_line_indent: false
+        space_before: 0
+        space_after: 6
+        line_spacing_rule: "固定值"
+        line_spacing: 30
+
+    - name: "落款"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "仿宋"
+        size: "三号"
+        color: "000000"
+      paragraph:
+        alignment: "右对齐"
+        space_before: 36
+        space_after: 0
+        line_spacing_rule: "固定值"
+        line_spacing: 30
+        right_indent: 2.0
+
+    - name: "重要提示"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "仿宋"
+        size: "三号"
+        bold: true
+        color: "000000"
+      paragraph:
+        alignment: "两端对齐"
+        first_line_indent: 2
+        space_before: 6
+        space_after: 6
+        line_spacing_rule: "固定值"
+        line_spacing: 30
+        shading: "FFF2CC"
+        borders:
+          left:
+            style: single
+            width: 2.0
+            color: "FF0000"
+            spacing: 4
+
+  content:
+    # ---- 发文字号 ----
+    - type: paragraph
+      text: "国信办发〔2026〕15号"
+      style: "发文字号"
+
+    # ---- 标题 ----
+    - type: paragraph
+      text: "关于加强网络安全管理工作的通知"
+      style: "公文标题"
+
+    # ---- 主送机关 ----
+    - type: paragraph
+      text: "各省、自治区、直辖市互联网信息办公室，中央有关部门："
+      style: "主送机关"
+
+    # ---- 正文 ----
+    - type: paragraph
+      text: "为深入贯彻落实《中华人民共和国网络安全法》和《关键信息基础设施安全保护条例》等法律法规，进一步加强网络安全管理工作，切实保障国家网络空间安全，现就有关事项通知如下。"
+      style: "公文正文"
+
+    # ---- 一级条目 ----
+    - type: paragraph
+      text: "一、提高思想认识，增强网络安全责任意识"
+      style: "公文一级标题"
+
+    - type: paragraph
+      text: "各地区、各部门要深刻认识网络安全工作的重要性和紧迫性，将网络安全工作纳入重要议事日程，建立健全网络安全领导责任制和工作机制。"
+      style: "公文正文"
+
+    - type: paragraph
+      text: "二、完善制度体系，健全网络安全管理机制"
+      style: "公文一级标题"
+
+    - type: paragraph
+      text: "各单位应当根据本通知要求，结合实际情况，建立和完善以下制度："
+      style: "公文正文"
+
+    - type: list
+      list_type: ordered
+      items:
+        - text: "网络安全等级保护制度，按照国家标准进行安全等级划分和保护"
+          level: 0
+        - text: "网络安全事件应急预案，明确应急响应流程和责任分工"
+          level: 0
+        - text: "网络安全教育培训制度，定期组织全员安全意识培训"
+          level: 0
+        - text: "网络安全检查考核制度，建立常态化安全检查机制"
+          level: 0
+        - text: "关键信息基础设施保护制度，重点保障核心系统安全"
+          level: 0
+
+    - type: paragraph
+      text: "三、强化技术保障，提升网络安全防护能力"
+      style: "公文一级标题"
+
+    - type: paragraph
+      text: "各单位要加大网络安全技术投入，积极采用国产自主可控技术产品，建立多层次、全方位的网络安全防护体系，确保重要信息系统和关键信息基础设施的安全稳定运行。"
+      style: "公文正文"
+
+    - type: paragraph
+      text: "四、加强监督检查，确保各项要求落到实处"
+      style: "公文一级标题"
+
+    - type: paragraph
+      text: "国家互联网信息办公室将会同有关部门，定期对各地区、各部门网络安全管理工作进行监督检查。对于落实不到位的单位，将依法依规进行处理。"
+      style: "公文正文"
+
+    # ---- 重要提示段落（带底色） ----
+    - type: paragraph
+      text: "请各地区、各部门高度重视，认真贯彻落实本通知精神，于2026年6月30日前将整改落实情况书面报送国家互联网信息办公室。"
+      style: "重要提示"
+
+    # ---- 落款 ----
+    - type: paragraph
+      text: "国家互联网信息办公室"
+      style: "落款"
+
+    - type: paragraph
+      text: "2026年4月10日"
+      style: "落款"

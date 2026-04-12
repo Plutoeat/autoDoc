@@ -1,0 +1,401 @@
+version: "1.0"
+document:
+  type: "proposal"
+  page:
+    size: "Letter"
+    orientation: "portrait"
+    margins:
+      top: 2.54
+      bottom: 2.54
+      left: 2.54
+      right: 2.54
+
+  cover:
+    page:
+      margins: { top: 5.0, bottom: 2.54, left: 2.54, right: 2.54 }
+    show_header: false
+    show_footer: false
+    page_break_after: true
+    elements:
+      - type: "spacer"
+        height: 4.0
+
+      - type: "text"
+        text: "{{ company_name }}"
+        font: { en: "Arial", size: 14, color: "2E74B5" }
+        alignment: "center"
+
+      - type: "spacer"
+        height: 1.5
+
+      - type: "line"
+        width: 12.0
+        style: "single"
+        weight: 2.0
+        color: "2E74B5"
+        alignment: "center"
+
+      - type: "spacer"
+        height: 1.0
+
+      - type: "text"
+        text: "Project Proposal"
+        font: { en: "Georgia", size: 28, bold: true, color: "1F3864" }
+        alignment: "center"
+
+      - type: "spacer"
+        height: 0.5
+
+      - type: "text"
+        text: "{{ project_name }}"
+        font: { en: "Georgia", size: 18, italic: true, color: "4472C4" }
+        alignment: "center"
+
+      - type: "spacer"
+        height: 3.0
+
+      - type: "line"
+        width: 12.0
+        style: "single"
+        weight: 1.0
+        color: "2E74B5"
+        alignment: "center"
+
+      - type: "spacer"
+        height: 0.5
+
+      - type: "field_table"
+        alignment: "center"
+        label_width: 4.0
+        value_width: 8.0
+        font: { en: "Arial", size: 12, color: "333333" }
+        row_spacing: 10
+        underline_style: "single"
+        fields:
+          - { label: "Prepared by", value: "{{ author }}" }
+          - { label: "Department", value: "{{ department }}" }
+          - { label: "Date", value: "{{ date }}" }
+          - { label: "Version", value: "{{ version }}" }
+
+  styles:
+    - name: "ProposalTitle"
+      method: "add"
+      base_style: "Heading 1"
+      font:
+        en: "Georgia"
+        size: 18
+        bold: true
+        color: "1F3864"
+      paragraph:
+        alignment: "left"
+        space_before: 24
+        space_after: 12
+        line_spacing_rule: "single"
+        borders:
+          bottom:
+            style: "single"
+            width: 1.0
+            color: "2E74B5"
+
+    - name: "SectionTitle"
+      method: "add"
+      base_style: "Heading 2"
+      font:
+        en: "Georgia"
+        size: 14
+        bold: true
+        color: "2E74B5"
+      paragraph:
+        alignment: "left"
+        space_before: 18
+        space_after: 6
+        line_spacing_rule: "single"
+        keep_with_next: true
+
+    - name: "SubSection"
+      method: "add"
+      base_style: "Heading 3"
+      font:
+        en: "Arial"
+        size: 12
+        bold: true
+        italic: true
+        color: "4472C4"
+      paragraph:
+        alignment: "left"
+        space_before: 12
+        space_after: 4
+        keep_with_next: true
+
+    - name: "Normal"
+      method: "modify"
+      font:
+        en: "Calibri"
+        size: 11
+        color: "333333"
+      paragraph:
+        alignment: "justify"
+        first_line_indent: false
+        line_spacing_rule: "1.5 倍行距"
+        space_after: 6
+
+    - name: "Highlight"
+      method: "add"
+      base_style: "Normal"
+      font:
+        en: "Calibri"
+        size: 11
+        bold: true
+        color: "1F3864"
+      paragraph:
+        alignment: "left"
+        left_indent: 14
+        shading: "E8F0FE"
+        borders:
+          left:
+            style: "single"
+            width: 3.0
+            color: "2E74B5"
+        space_before: 6
+        space_after: 6
+
+    - name: "TableCaption"
+      method: "add"
+      base_style: "Normal"
+      font:
+        en: "Arial"
+        size: 9
+        italic: true
+        color: "666666"
+      paragraph:
+        alignment: "center"
+        space_before: 6
+        space_after: 3
+
+  header:
+    default:
+      content:
+        - type: "paragraph"
+          text: "{{ company_name }} — Confidential"
+    border:
+      style: "single"
+      width: 0.5
+      color: "2E74B5"
+
+  footer:
+    default:
+      content:
+        - type: "paragraph"
+          text: ""
+          runs:
+            - text: "Page "
+            - text: "PAGE_NUMBER"
+
+  toc:
+    title: "Table of Contents"
+    depth: 3
+    hyperlinks: true
+
+  content:
+    # TOC
+    - type: "toc_insert"
+
+    - type: "section"
+      break_type: "new_page"
+
+    # 1. Executive Summary
+    - type: "heading"
+      text: "1. Executive Summary"
+      level: 1
+      style: "ProposalTitle"
+
+    - type: "paragraph"
+      text: "This proposal outlines the scope, objectives, timeline, and budget for the {{ project_name }} project. The initiative aims to {{ project_goal }}, delivering measurable value to the organization."
+      style: "Normal"
+
+    - type: "paragraph"
+      text: "Key Benefits: Increased efficiency by 40%, reduced operational costs by ${{ savings_amount }} annually, and improved customer satisfaction scores."
+      style: "Highlight"
+
+    # 2. Background
+    - type: "heading"
+      text: "2. Background & Problem Statement"
+      level: 1
+      style: "ProposalTitle"
+
+    - type: "paragraph"
+      text: "The current system faces several critical challenges that impact business operations:"
+      style: "Normal"
+
+    - type: "list"
+      list_type: "bullet"
+      items:
+        - text: "Legacy infrastructure resulting in 15% downtime"
+          level: 0
+        - text: "Manual processes consuming 200+ staff hours per month"
+          level: 0
+        - text: "Data silos preventing cross-functional analytics"
+          level: 0
+        - text: "Security vulnerabilities identified in Q3 audit"
+          level: 0
+
+    # 3. Proposed Solution
+    - type: "heading"
+      text: "3. Proposed Solution"
+      level: 1
+      style: "ProposalTitle"
+
+    - type: "heading"
+      text: "3.1 Technical Architecture"
+      level: 2
+      style: "SectionTitle"
+
+    - type: "paragraph"
+      text: "The proposed solution leverages a microservices architecture deployed on cloud infrastructure, enabling horizontal scaling and high availability."
+      style: "Normal"
+
+    - type: "heading"
+      text: "3.1.1 Core Components"
+      level: 3
+      style: "SubSection"
+
+    - type: "list"
+      list_type: "number"
+      items:
+        - text: ""
+          level: 0
+          runs:
+            - text: "API Gateway"
+              font: { bold: true }
+            - text: " — Centralized request routing, rate limiting, and authentication"
+        - text: ""
+          level: 0
+          runs:
+            - text: "Service Mesh"
+              font: { bold: true }
+            - text: " — Inter-service communication, load balancing, and circuit breaking"
+        - text: ""
+          level: 0
+          runs:
+            - text: "Data Layer"
+              font: { bold: true }
+            - text: " — PostgreSQL for transactional data, Redis for caching, S3 for object storage"
+
+    - type: "heading"
+      text: "3.2 Implementation Phases"
+      level: 2
+      style: "SectionTitle"
+
+    - type: "paragraph"
+      text: "The project will be executed in three phases over {{ duration_months }} months:"
+      style: "Normal"
+
+    # Timeline table
+    - type: "table"
+      rows: 4
+      cols: 4
+      col_widths: [3.0, 5.0, 3.0, 3.0]
+      alignment: "center"
+      repeat_header: true
+      borders:
+        all:
+          style: "single"
+          width: 0.5
+          color: "B4C6E7"
+      cells:
+        - { row: 0, col: 0, text: "Phase", shading: "2E74B5" }
+        - { row: 0, col: 1, text: "Deliverables", shading: "2E74B5" }
+        - { row: 0, col: 2, text: "Duration", shading: "2E74B5" }
+        - { row: 0, col: 3, text: "Status", shading: "2E74B5" }
+        - { row: 1, col: 0, text: "Phase 1: Discovery" }
+        - { row: 1, col: 1, text: "Requirements, architecture design, POC" }
+        - { row: 1, col: 2, text: "4 weeks" }
+        - { row: 1, col: 3, text: "Planned" }
+        - { row: 2, col: 0, text: "Phase 2: Development" }
+        - { row: 2, col: 1, text: "Core services, integration, testing" }
+        - { row: 2, col: 2, text: "12 weeks" }
+        - { row: 2, col: 3, text: "Planned" }
+        - { row: 3, col: 0, text: "Phase 3: Deployment" }
+        - { row: 3, col: 1, text: "Migration, training, go-live support" }
+        - { row: 3, col: 2, text: "4 weeks" }
+        - { row: 3, col: 3, text: "Planned" }
+      caption:
+        text: "Project Timeline Overview"
+        category: "table"
+        position: "above"
+        style: "TableCaption"
+
+    # 4. Budget
+    - type: "heading"
+      text: "4. Budget Estimate"
+      level: 1
+      style: "ProposalTitle"
+
+    - type: "table"
+      rows: 5
+      cols: 3
+      col_widths: [6.0, 4.0, 4.0]
+      alignment: "center"
+      borders:
+        all:
+          style: "single"
+          width: 0.5
+          color: "B4C6E7"
+      cells:
+        - { row: 0, col: 0, text: "Category", shading: "2E74B5" }
+        - { row: 0, col: 1, text: "Estimated Cost", shading: "2E74B5" }
+        - { row: 0, col: 2, text: "Notes", shading: "2E74B5" }
+        - { row: 1, col: 0, text: "Personnel" }
+        - { row: 1, col: 1, text: "${{ personnel_cost }}" }
+        - { row: 1, col: 2, text: "5 FTE x {{ duration_months }} months" }
+        - { row: 2, col: 0, text: "Infrastructure" }
+        - { row: 2, col: 1, text: "${{ infra_cost }}" }
+        - { row: 2, col: 2, text: "Cloud hosting, licenses" }
+        - { row: 3, col: 0, text: "Contingency (10%)" }
+        - { row: 3, col: 1, text: "${{ contingency }}" }
+        - { row: 3, col: 2, text: "Risk buffer" }
+        - { row: 4, col: 0, text: "TOTAL", shading: "E8F0FE" }
+        - { row: 4, col: 1, text: "${{ total_budget }}", shading: "E8F0FE" }
+        - { row: 4, col: 2, text: "", shading: "E8F0FE" }
+
+    # 5. Risks
+    - type: "heading"
+      text: "5. Risk Assessment"
+      level: 1
+      style: "ProposalTitle"
+
+    - type: "list"
+      list_type: "number"
+      items:
+        - text: ""
+          level: 0
+          runs:
+            - text: "Resource availability"
+              font: { bold: true, color: "C00000" }
+            - text: " — Key engineers may be allocated to other projects. Mitigation: secure commitments in advance."
+        - text: ""
+          level: 0
+          runs:
+            - text: "Scope creep"
+              font: { bold: true, color: "C00000" }
+            - text: " — Uncontrolled feature additions. Mitigation: strict change request process."
+        - text: ""
+          level: 0
+          runs:
+            - text: "Integration complexity"
+              font: { bold: true, color: "ED7D31" }
+            - text: " — Legacy system APIs may require additional adaptation layer."
+
+    # 6. Conclusion
+    - type: "heading"
+      text: "6. Conclusion & Next Steps"
+      level: 1
+      style: "ProposalTitle"
+
+    - type: "paragraph"
+      text: "We recommend proceeding with Phase 1 immediately to validate assumptions and refine estimates. Upon approval, the team will begin discovery activities within one week."
+      style: "Normal"
+
+    - type: "paragraph"
+      text: "For questions or discussion, please contact {{ author }} at {{ author_email }}."
+      style: "Normal"

@@ -1,0 +1,260 @@
+version: "1.0"
+document:
+  type: "resume"
+  page:
+    size: "A4"
+    orientation: "portrait"
+    margins:
+      top: 1.5
+      bottom: 1.5
+      left: 2.0
+      right: 2.0
+
+  styles:
+    - name: "FullName"
+      method: "add"
+      base_style: "Heading 1"
+      font:
+        en: "Helvetica"
+        size: 24
+        bold: true
+        color: "2C3E50"
+      paragraph:
+        alignment: "center"
+        space_before: 0
+        space_after: 2
+        line_spacing_rule: "single"
+
+    - name: "ContactInfo"
+      method: "add"
+      base_style: "Normal"
+      font:
+        en: "Calibri"
+        size: 10
+        color: "7F8C8D"
+      paragraph:
+        alignment: "center"
+        space_after: 12
+
+    - name: "SectionHeader"
+      method: "add"
+      base_style: "Heading 2"
+      font:
+        en: "Helvetica"
+        size: 13
+        bold: true
+        color: "2C3E50"
+        all_caps: true
+      paragraph:
+        alignment: "left"
+        space_before: 16
+        space_after: 4
+        line_spacing_rule: "single"
+        borders:
+          bottom:
+            style: "single"
+            width: 1.5
+            color: "2C3E50"
+
+    - name: "JobTitle"
+      method: "add"
+      base_style: "Normal"
+      font:
+        en: "Calibri"
+        size: 11
+        bold: true
+        color: "2C3E50"
+      paragraph:
+        alignment: "left"
+        space_before: 8
+        space_after: 1
+        line_spacing_rule: "single"
+
+    - name: "CompanyLine"
+      method: "add"
+      base_style: "Normal"
+      font:
+        en: "Calibri"
+        size: 10
+        italic: true
+        color: "7F8C8D"
+      paragraph:
+        alignment: "left"
+        space_after: 3
+        line_spacing_rule: "single"
+
+    - name: "Normal"
+      method: "modify"
+      font:
+        en: "Calibri"
+        size: 10
+        color: "333333"
+      paragraph:
+        alignment: "left"
+        line_spacing_rule: "single"
+        space_after: 2
+
+    - name: "SkillCategory"
+      method: "add"
+      base_style: "Normal"
+      font:
+        en: "Calibri"
+        size: 10
+        bold: true
+        color: "2C3E50"
+      paragraph:
+        alignment: "left"
+        space_before: 4
+        space_after: 2
+
+  content:
+    # Name
+    - type: "heading"
+      text: "{{ full_name }}"
+      level: 1
+      style: "FullName"
+
+    # Contact
+    - type: "paragraph"
+      text: ""
+      style: "ContactInfo"
+      runs:
+        - text: "{{ email }}"
+        - text: "  |  "
+        - text: "{{ phone }}"
+        - text: "  |  "
+        - text: "{{ location }}"
+        - text: "  |  "
+        - text: "{{ linkedin }}"
+
+    # Professional Summary
+    - type: "heading"
+      text: "Professional Summary"
+      level: 2
+      style: "SectionHeader"
+
+    - type: "paragraph"
+      text: "Results-driven software engineer with 8+ years of experience in full-stack development, distributed systems, and technical leadership. Proven track record of delivering high-impact projects in fast-paced environments. Passionate about building scalable, maintainable solutions."
+      style: "Normal"
+
+    # Experience
+    - type: "heading"
+      text: "Professional Experience"
+      level: 2
+      style: "SectionHeader"
+
+    # Job 1
+    - type: "paragraph"
+      text: "Senior Software Engineer"
+      style: "JobTitle"
+
+    - type: "paragraph"
+      text: "Acme Corporation, San Francisco, CA | Jan 2021 – Present"
+      style: "CompanyLine"
+
+    - type: "list"
+      list_type: "bullet"
+      items:
+        - text: ""
+          level: 0
+          runs:
+            - text: "Led a team of 6 engineers"
+              font: { bold: true }
+            - text: " in redesigning the payment processing pipeline, reducing transaction latency by 45%"
+        - text: "Architected microservices migration from monolith, serving 2M+ daily active users with 99.99% uptime"
+          level: 0
+        - text: "Implemented CI/CD pipeline using GitHub Actions, reducing deployment time from 2 hours to 15 minutes"
+          level: 0
+        - text: "Mentored 4 junior engineers through structured code reviews and pair programming sessions"
+          level: 0
+
+    # Job 2
+    - type: "paragraph"
+      text: "Software Engineer"
+      style: "JobTitle"
+
+    - type: "paragraph"
+      text: "TechStart Inc., New York, NY | Mar 2018 – Dec 2020"
+      style: "CompanyLine"
+
+    - type: "list"
+      list_type: "bullet"
+      items:
+        - text: "Developed RESTful APIs in Go and Python serving 500K+ requests/day"
+          level: 0
+        - text: "Built real-time analytics dashboard using React, D3.js, and WebSocket connections"
+          level: 0
+        - text: "Optimized PostgreSQL queries, achieving 60% reduction in average response time"
+          level: 0
+
+    # Job 3
+    - type: "paragraph"
+      text: "Junior Developer"
+      style: "JobTitle"
+
+    - type: "paragraph"
+      text: "Digital Solutions Ltd., Boston, MA | Jun 2016 – Feb 2018"
+      style: "CompanyLine"
+
+    - type: "list"
+      list_type: "bullet"
+      items:
+        - text: "Contributed to e-commerce platform serving 50K+ monthly transactions"
+          level: 0
+        - text: "Wrote comprehensive test suites achieving 90%+ code coverage"
+          level: 0
+
+    # Skills
+    - type: "heading"
+      text: "Technical Skills"
+      level: 2
+      style: "SectionHeader"
+
+    - type: "table"
+      rows: 4
+      cols: 2
+      col_widths: [4.0, 12.0]
+      borders:
+        all:
+          style: "single"
+          width: 0.5
+          color: "FFFFFF"
+      cells:
+        - { row: 0, col: 0, text: "Languages", shading: "ECF0F1" }
+        - { row: 0, col: 1, text: "Python, Go, TypeScript, Java, SQL, Rust" }
+        - { row: 1, col: 0, text: "Frameworks", shading: "ECF0F1" }
+        - { row: 1, col: 1, text: "Django, FastAPI, React, Next.js, Spring Boot" }
+        - { row: 2, col: 0, text: "Infrastructure", shading: "ECF0F1" }
+        - { row: 2, col: 1, text: "AWS, Docker, Kubernetes, Terraform, PostgreSQL, Redis" }
+        - { row: 3, col: 0, text: "Tools", shading: "ECF0F1" }
+        - { row: 3, col: 1, text: "Git, GitHub Actions, Datadog, Grafana, Jira" }
+
+    # Education
+    - type: "heading"
+      text: "Education"
+      level: 2
+      style: "SectionHeader"
+
+    - type: "paragraph"
+      text: "Bachelor of Science in Computer Science"
+      style: "JobTitle"
+
+    - type: "paragraph"
+      text: "Massachusetts Institute of Technology | 2012 – 2016 | GPA: 3.8/4.0"
+      style: "CompanyLine"
+
+    # Certifications
+    - type: "heading"
+      text: "Certifications"
+      level: 2
+      style: "SectionHeader"
+
+    - type: "list"
+      list_type: "bullet"
+      items:
+        - text: "AWS Solutions Architect – Professional (2023)"
+          level: 0
+        - text: "Certified Kubernetes Administrator (CKA) (2022)"
+          level: 0
+        - text: "Google Cloud Professional Data Engineer (2021)"
+          level: 0

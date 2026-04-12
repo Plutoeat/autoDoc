@@ -1,0 +1,264 @@
+version: "1.0"
+
+document:
+  type: custom
+  metadata:
+    title: "商务邮件模板"
+    author: "企业行政部"
+
+  page:
+    size: A4
+    orientation: portrait
+    margins:
+      top: 2.0
+      bottom: 2.0
+      left: 2.5
+      right: 2.5
+      header_distance: 1.0
+      footer_distance: 1.0
+
+  styles:
+    - name: "邮件标题"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "黑体"
+        en: "Arial"
+        size: "三号"
+        bold: true
+        color: "1F4E79"
+      paragraph:
+        alignment: "左对齐"
+        space_before: 0
+        space_after: 12
+        line_spacing_rule: "单倍行距"
+        keep_with_next: true
+
+    - name: "邮件正文"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "宋体"
+        en: "Calibri"
+        size: "小四"
+        color: "333333"
+      paragraph:
+        alignment: "两端对齐"
+        first_line_indent: false
+        space_before: 3
+        space_after: 3
+        line_spacing_rule: "1.5倍行距"
+
+    - name: "签名样式"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "楷体"
+        en: "Calibri"
+        size: "小四"
+        color: "555555"
+        italic: true
+      paragraph:
+        alignment: "左对齐"
+        space_before: 0
+        space_after: 2
+        line_spacing_rule: "单倍行距"
+
+    - name: "信息表格"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "宋体"
+        en: "Calibri"
+        size: "小四"
+        color: "000000"
+      paragraph:
+        alignment: "左对齐"
+        space_before: 2
+        space_after: 2
+
+  content:
+    # ---- 邮件头信息表格 ----
+    - type: table
+      rows: 4
+      cols: 2
+      alignment: left
+      col_widths: [3.0, 12.0]
+      autofit: fixed
+      borders:
+        all:
+          style: none
+          width: 0
+          color: "FFFFFF"
+      cells:
+        - row: 0
+          col: 0
+          text: "收件人："
+          style: "信息表格"
+          shading: "F2F2F2"
+        - row: 0
+          col: 1
+          text: "王经理 <wang.manager@example.com>"
+          style: "信息表格"
+        - row: 1
+          col: 0
+          text: "发件人："
+          style: "信息表格"
+          shading: "F2F2F2"
+        - row: 1
+          col: 1
+          text: "李助理 <li.assistant@example.com>"
+          style: "信息表格"
+        - row: 2
+          col: 0
+          text: "日    期："
+          style: "信息表格"
+          shading: "F2F2F2"
+        - row: 2
+          col: 1
+          text: "2026年4月12日"
+          style: "信息表格"
+        - row: 3
+          col: 0
+          text: "主    题："
+          style: "信息表格"
+          shading: "F2F2F2"
+        - row: 3
+          col: 1
+          text: "关于第二季度市场推广方案的讨论"
+          style: "信息表格"
+
+    # ---- 分隔线 ----
+    - type: paragraph
+      text: ""
+      style: "邮件正文"
+      override:
+        borders:
+          bottom:
+            style: single
+            width: 1.0
+            color: "1F4E79"
+            spacing: 4
+        space_after: 12
+
+    # ---- 称呼 ----
+    - type: paragraph
+      text: "王经理，您好！"
+      style: "邮件正文"
+      override:
+        space_before: 12
+        space_after: 6
+
+    # ---- 正文段落 ----
+    - type: paragraph
+      text: "感谢您在百忙之中关注本次市场推广方案。根据上周会议讨论的内容，我们已经对第二季度的市场推广方案进行了详细的修订和完善，现将主要更新内容汇报如下。"
+      style: "邮件正文"
+
+    - type: paragraph
+      text: ""
+      style: "邮件正文"
+      runs:
+        - text: "本次方案的核心调整在于"
+          font:
+            cn: "宋体"
+            size: "小四"
+            color: "333333"
+        - text: "线上渠道的投放策略优化"
+          font:
+            cn: "宋体"
+            size: "小四"
+            bold: true
+            color: "1F4E79"
+        - text: "和"
+          font:
+            cn: "宋体"
+            size: "小四"
+            color: "333333"
+        - text: "客户分层精准营销方案"
+          font:
+            cn: "宋体"
+            size: "小四"
+            bold: true
+            color: "1F4E79"
+        - text: "两个方面。我们预计通过这些调整，第二季度的客户转化率将提升15%以上。"
+          font:
+            cn: "宋体"
+            size: "小四"
+            color: "333333"
+
+    # ---- 待办事项列表 ----
+    - type: paragraph
+      text: "为推进方案的落地执行，以下事项需要您确认或协调："
+      style: "邮件正文"
+      override:
+        space_before: 8
+
+    - type: list
+      list_type: bullet
+      items:
+        - text: "审核并批准修订后的推广预算（详见附件一）"
+          level: 0
+        - text: "协调市场部与销售部于本周五召开联席会议"
+          level: 0
+        - text: "确认新媒体合作伙伴的签约时间"
+          level: 0
+        - text: "提供对重点客户名单的补充意见"
+          level: 0
+
+    # ---- 补充说明 ----
+    - type: paragraph
+      text: "附件中包含了完整的推广方案书及预算明细表，请您在方便时查阅。如有任何疑问或修改意见，请随时与我沟通。"
+      style: "邮件正文"
+      override:
+        space_before: 8
+
+    # ---- 结尾 ----
+    - type: paragraph
+      text: "期待您的回复，谢谢！"
+      style: "邮件正文"
+      override:
+        space_before: 12
+        space_after: 18
+
+    # ---- 签名 ----
+    - type: paragraph
+      text: ""
+      style: "邮件正文"
+      override:
+        borders:
+          top:
+            style: single
+            width: 0.5
+            color: "CCCCCC"
+            spacing: 4
+        space_after: 6
+
+    - type: paragraph
+      text: "此致"
+      style: "签名样式"
+
+    - type: paragraph
+      text: "敬礼"
+      style: "签名样式"
+      override:
+        space_after: 12
+
+    - type: paragraph
+      text: "李助理"
+      style: "签名样式"
+      override:
+        space_after: 0
+
+    - type: paragraph
+      text: "行政管理部"
+      style: "签名样式"
+      override:
+        space_after: 0
+
+    - type: paragraph
+      text: "电话：010-12345678 | 邮箱：li.assistant@example.com"
+      style: "签名样式"

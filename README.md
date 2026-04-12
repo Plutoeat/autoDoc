@@ -1,38 +1,188 @@
 # autoDoc
 
-## 简单说明
+YAML 驱动的 Word 文档生成框架。通过 YAML 配置文件定义文档结构、样式和内容，自动生成格式化的 `.docx` 文件。
 
-==做这个项目的初衷是为了减少做诸如设置字体样式，页边距等等重复性繁琐的操作。==
+## 功能特性
 
-当然只用`python-docx`库能实现的功能有限，但我认为已经足够了，其他复杂的操作大可以在`word`上自己修改目前仅做了论文模板。
+- **双模式**：YAML 配置生成文档 / Jinja2 模板渲染文档
+- **完整格式控制**：字符级（字体/加粗/斜体/下划线/删除线/上下标/颜色/字符间距/文字效果）、段落级（对齐/缩进/行距/边框/底纹/制表位）
+- **表格**：合并单元格、边框、底纹、文字方向、跨页重复标题行
+- **图片**：内联插入、浮动环绕（四周/紧密/穿越/上下/衬于文字下方）、定位、透明度、裁剪、旋转
+- **公式**：LaTeX → OMML（Word 原生公式格式）
+- **列表**：编号/项目符号/多级列表、自定义编号格式、编号重启
+- **题注与编号**：图/表/公式自动编号、章节前缀、交叉引用
+- **页眉页脚**：自定义内容、页码、首页/奇偶页不同、页眉线
+- **封面页**：logo、标题、信息字段表格、分隔线
+- **目录**：自动生成 TOC 域代码
+- **插件系统**：entry_points 发现机制，可扩展模板和后处理器
+- **CLI**：基于 click 的命令行工具
 
-每个学校要求的论文格式说完全一样也不是，差别很大也不至于，所以一些简单的设置可以直接在`model/config.yaml`文件中修改。
+## 安装
 
-本项目做了三个适应性脚本
+```bash
+# 克隆项目
+git clone git@github.com:Plutoeat/autoDoc.git
+cd autoDoc
 
-- `python-docx`库字体仅支持磅、厘米等不支持字号设置，我简单的对应了小字号和磅值
-- `python-docx`不支持首行缩进字符，当然配置太过麻烦就违背了项目的初衷，我默认的是设定首行缩进就缩进两字符，如果有其他需求就请修改代码或直接在`word`中修改了
-
-- 第三个是配置字体对齐方式，但这个做完发现没什么用，因为这都是要添加文本的时候使用，正常我们也不会用这个项目写`word`
-
-
-
-另外就是一些说明
-
-- 对字体颜色、字体下划线等有特殊需求的没办法使用该项目生成，因为大家都有不同的需求，如果做太多配置，反而违背了本项目的初衷，所以对`word`有高级定制需求的还请自行修改代码或直接用`word`。本项目仅针对一些简单的重复的需求。我是建议直接用`word`。
-- 还有就是论文模板中封面每个学校都是不同的，要做一个适应大多数人的封面模板就配置太过繁琐了，所以建议直接复制粘贴学校模板或者自行设计。
-- 论文模板中摘要正文、绪论正文、正文都是采用的`Normal`样式，而结论、参考文献、附录及其正文因为本人学校有特殊要求，则根据要求对`论文标题 1`,`Normal`进行修改后生成的，本质上使用的还是`论文标题 1`和`Normal`，若是将这些的配置也自定义那就太过繁琐还不如直接word配置，本项目目的在于最大限度减少繁琐重复的工作。
-- 自行定制样式时，请不要修改我以设置的样式的名字和顺序，其他可以修改或根据下面的模板自行添加。
-- 当然若你会修改代码可以自行修改代码以适应你自己的需求，不会需改可以直接在`word`中操作，工作量相对自己完全配置格式会小很多
-
-
-
-## 使用方法
-
-命令提示符中
-
-```shell
-python main.py your_docx_name type
+# 安装依赖（使用 uv）
+uv sync
 ```
 
-type目前只有论文
+## 快速开始
+
+### 从内置模板生成
+
+```bash
+# 生成论文模板
+uv run autodoc init paper --type 论文
+uv run autodoc generate paper.yaml -o paper.docx
+
+# 生成报告模板
+uv run autodoc init report --type 报告
+uv run autodoc generate report.yaml -o report.docx
+```
+
+### 从 YAML 配置生成
+
+```bash
+# 校验配置
+uv run autodoc validate config.yaml
+
+# 生成文档
+uv run autodoc generate config.yaml -o output.docx
+```
+
+### Jinja2 模板渲染
+
+```bash
+# 用上下文数据渲染 .docx 模板
+uv run autodoc render template.docx context.yaml -o output.docx
+```
+
+## YAML 配置示例
+
+```yaml
+version: "1.0"
+document:
+  type: "custom"
+  page:
+    size: "A4"
+    orientation: "portrait"
+    margins: { top: 2.54, bottom: 2.54, left: 3.18, right: 3.18 }
+
+  styles:
+    - name: "标题"
+      method: "add"
+      base_style: "Heading 1"
+      font: { cn: "黑体", size: "二号", bold: true }
+      paragraph: { alignment: "居中", space_after: 12 }
+
+    - name: "Normal"
+      method: "modify"
+      font: { cn: "宋体", en: "Times New Roman", size: "小四" }
+      paragraph: { first_line_indent: "2chars", line_spacing_rule: "1.5 倍行距" }
+
+  content:
+    - type: "heading"
+      text: "文档标题"
+      level: 1
+      style: "标题"
+
+    - type: "paragraph"
+      text: "正文内容，支持完整的格式控制。"
+      style: "Normal"
+
+    - type: "list"
+      list_type: "number"
+      items:
+        - { text: "第一项", level: 0 }
+        - { text: "第二项", level: 0 }
+
+    - type: "table"
+      rows: 2
+      cols: 3
+      col_widths: [3.0, 5.0, 3.0]
+      borders:
+        all: { style: "single", width: 0.5, color: "000000" }
+```
+
+## 示例模板
+
+`templates/` 目录包含 9 个预设模板（中英文），`examples/` 目录包含对应的生成效果文件：
+
+| 模板 | 配置文件 | 语言 | 演示功能 |
+|------|---------|------|---------|
+| 学术论文 | `templates/paper_config.yaml` | 中文 | 封面、页眉页脚、目录、公式、图表题注、多级标题 |
+| 商务邮件 | `templates/email_config.yaml` | 中文 | 表格布局、混合格式 runs、列表 |
+| 政府公文 | `templates/official_config.yaml` | 中文 | 红头文件、编号列表、段落底纹 |
+| 邀请函 | `templates/invitation_config.yaml` | 中文 | 页面边框、装饰性字体、议程表格 |
+| 通知公告 | `templates/notice_config.yaml` | 中文 | 多级列表、备注样式、附件列表 |
+| 采购合同 | `templates/contract_config.yaml` | 中文 | 签署页表格、Jinja2 变量、多级项目符号 |
+| 法律文书 | `templates/legal_config.yaml` | 中文 | 法条引用样式、证据表格、落款格式 |
+| Project Proposal | `templates/proposal_config.yaml` | English | Cover page, TOC, highlight boxes, risk tables, budget |
+| Resume / CV | `templates/resume_config.yaml` | English | Compact layout, skill tables, bullet achievements |
+
+## CLI 命令
+
+```bash
+uv run autodoc --help              # 查看帮助
+uv run autodoc generate CONFIG -o OUTPUT   # 从 YAML 生成文档
+uv run autodoc render TEMPLATE CONTEXT -o OUTPUT  # Jinja2 模板渲染
+uv run autodoc validate CONFIG     # 校验 YAML 配置
+uv run autodoc init NAME [--type TYPE]     # 创建配置骨架
+```
+
+## 文档
+
+详细文档位于 `docs/` 目录：
+
+| 文档 | 说明 |
+|------|------|
+| [快速入门](docs/getting-started.md) | 安装、CLI 命令、第一个文档 |
+| [YAML 配置参考](docs/yaml-schema.md) | 完整的配置字段、类型、默认值 |
+| [值映射参考](docs/value-mappings.md) | 字号、对齐、行距、下划线、颜色的中英文映射表 |
+| [引擎架构](docs/engine.md) | 构建管线、Builders、XML 层 |
+| [Jinja2 模板引擎](docs/template-engine.md) | Mode 2 渲染、语法、过滤器、模板继承 |
+| [插件开发指南](docs/plugins.md) | 自定义模板插件、后处理器、注册方式 |
+
+## 项目结构
+
+```
+src/autodoc/
+├── cli/          # click CLI 命令
+├── schema/       # Pydantic v2 配置模型 + YAML 校验
+├── units/        # 单位转换（中文字号、对齐、行距、颜色等）
+├── core/         # DocumentEngine 引擎 + Pipeline
+├── builders/     # 14 个文档元素构建器
+├── xml/          # OOXML 直接操作（DrawingML、OMML、域代码等）
+├── template/     # Jinja2 模板引擎（docxtpl）
+├── plugins/      # 插件系统 + 内置模板
+└── resources/    # XSLT 样式表等资源
+```
+
+## 技术栈
+
+- **python-docx** — Word 文档操作
+- **lxml** — 直接 OOXML XML 操作（浮动图片、公式、域代码等）
+- **docxtpl** — Jinja2 模板渲染
+- **latex2mathml** — LaTeX 公式转换
+- **Pydantic v2** — YAML 配置校验
+- **click** — CLI 框架
+
+## 开发
+
+```bash
+# 安装开发依赖
+uv sync
+
+# 运行测试
+uv run pytest
+
+# 运行特定测试
+uv run pytest tests/test_units/
+uv run pytest tests/test_integration/ -v
+```
+
+## License
+
+见 [LICENSE](LICENSE) 文件。

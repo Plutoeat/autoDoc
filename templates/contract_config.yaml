@@ -1,0 +1,319 @@
+version: "1.0"
+document:
+  type: "contract"
+  page:
+    size: "A4"
+    orientation: "portrait"
+    margins:
+      top: 2.54
+      bottom: 2.54
+      left: 3.18
+      right: 3.18
+
+  styles:
+    - name: "合同标题"
+      method: "add"
+      base_style: "Heading 1"
+      font:
+        cn: "黑体"
+        en: "Arial"
+        size: "二号"
+        bold: true
+      paragraph:
+        alignment: "居中"
+        space_before: 24
+        space_after: 24
+        line_spacing_rule: "1.5 倍行距"
+
+    - name: "合同编号"
+      method: "add"
+      base_style: "Normal"
+      font:
+        cn: "宋体"
+        size: "小四"
+      paragraph:
+        alignment: "右对齐"
+        space_after: 12
+
+    - name: "条款标题"
+      method: "add"
+      base_style: "Heading 2"
+      font:
+        cn: "黑体"
+        size: "四号"
+        bold: true
+      paragraph:
+        alignment: "左对齐"
+        space_before: 12
+        space_after: 6
+        line_spacing_rule: "1.5 倍行距"
+        keep_with_next: true
+
+    - name: "条款内容"
+      method: "add"
+      base_style: "Normal"
+      font:
+        cn: "宋体"
+        en: "Times New Roman"
+        size: "小四"
+      paragraph:
+        alignment: "两端对齐"
+        first_line_indent: "2chars"
+        line_spacing_rule: "1.5 倍行距"
+        space_after: 6
+
+    - name: "签署信息"
+      method: "add"
+      base_style: "Normal"
+      font:
+        cn: "宋体"
+        size: "小四"
+      paragraph:
+        alignment: "左对齐"
+        line_spacing_rule: "2 倍行距"
+
+    - name: "附注"
+      method: "add"
+      base_style: "Normal"
+      font:
+        cn: "宋体"
+        size: "五号"
+        italic: true
+        color: "666666"
+      paragraph:
+        alignment: "左对齐"
+        left_indent: 21
+        space_before: 6
+        borders:
+          left:
+            style: "single"
+            width: 1.5
+            color: "999999"
+
+  header:
+    default:
+      content:
+        - type: "paragraph"
+          text: "【机密】商业合同"
+    border:
+      style: "single"
+      width: 0.5
+      color: "000000"
+
+  footer:
+    default:
+      content:
+        - type: "paragraph"
+          text: ""
+          runs:
+            - text: "第 "
+            - text: "PAGE_NUMBER"
+            - text: " 页 / 共    页"
+
+  content:
+    # 合同编号
+    - type: "paragraph"
+      text: "合同编号：XXXX-2024-001"
+      style: "合同编号"
+
+    # 合同标题
+    - type: "heading"
+      text: "产品采购合同"
+      level: 1
+      style: "合同标题"
+
+    # 合同双方信息
+    - type: "paragraph"
+      text: ""
+      style: "条款内容"
+      runs:
+        - text: "甲方（买方）："
+          font:
+            bold: true
+        - text: "{{ party_a_name }}"
+          font:
+            underline: "single"
+
+    - type: "paragraph"
+      text: ""
+      style: "条款内容"
+      runs:
+        - text: "乙方（卖方）："
+          font:
+            bold: true
+        - text: "{{ party_b_name }}"
+          font:
+            underline: "single"
+
+    - type: "paragraph"
+      text: "鉴于甲方有意购买乙方产品，双方本着平等互利、协商一致的原则，根据《中华人民共和国民法典》及相关法律法规，就产品采购事宜达成如下协议："
+      style: "条款内容"
+
+    # 第一条
+    - type: "heading"
+      text: "第一条 产品信息"
+      level: 2
+      style: "条款标题"
+
+    - type: "paragraph"
+      text: "甲方向乙方采购以下产品，具体信息如下表所示："
+      style: "条款内容"
+
+    - type: "table"
+      rows: 4
+      cols: 5
+      col_widths: [1.5, 4.0, 2.5, 2.5, 3.0]
+      alignment: "center"
+      repeat_header: true
+      borders:
+        all:
+          style: "single"
+          width: 0.5
+          color: "000000"
+      cells:
+        - { row: 0, col: 0, text: "序号", shading: "D9E2F3", vertical_alignment: "center" }
+        - { row: 0, col: 1, text: "产品名称", shading: "D9E2F3", vertical_alignment: "center" }
+        - { row: 0, col: 2, text: "规格型号", shading: "D9E2F3", vertical_alignment: "center" }
+        - { row: 0, col: 3, text: "数量", shading: "D9E2F3", vertical_alignment: "center" }
+        - { row: 0, col: 4, text: "单价（元）", shading: "D9E2F3", vertical_alignment: "center" }
+        - { row: 1, col: 0, text: "1" }
+        - { row: 1, col: 1, text: "{{ product_1_name }}" }
+        - { row: 1, col: 2, text: "{{ product_1_spec }}" }
+        - { row: 1, col: 3, text: "{{ product_1_qty }}" }
+        - { row: 1, col: 4, text: "{{ product_1_price }}" }
+      caption:
+        text: "采购产品清单"
+        category: "table"
+        position: "above"
+        style: "附注"
+
+    # 第二条
+    - type: "heading"
+      text: "第二条 合同金额与支付方式"
+      level: 2
+      style: "条款标题"
+
+    - type: "paragraph"
+      text: "2.1 合同总金额为人民币（大写）：{{ total_amount_cn }}元整（¥{{ total_amount }}元）。"
+      style: "条款内容"
+
+    - type: "paragraph"
+      text: "2.2 支付方式如下："
+      style: "条款内容"
+
+    - type: "list"
+      list_type: "number"
+      items:
+        - text: "合同签订后 5 个工作日内，甲方向乙方支付合同总额的 30% 作为预付款。"
+          level: 0
+        - text: "产品交付验收合格后 10 个工作日内，甲方向乙方支付合同总额的 60%。"
+          level: 0
+        - text: "质保期满后 5 个工作日内，甲方向乙方支付剩余 10% 质保金。"
+          level: 0
+
+    # 第三条
+    - type: "heading"
+      text: "第三条 交付与验收"
+      level: 2
+      style: "条款标题"
+
+    - type: "paragraph"
+      text: "3.1 乙方应在合同签订后 {{ delivery_days }} 个工作日内完成产品交付。"
+      style: "条款内容"
+
+    - type: "paragraph"
+      text: "3.2 甲方应在收到产品后 5 个工作日内完成验收，验收标准如下："
+      style: "条款内容"
+
+    - type: "list"
+      list_type: "bullet"
+      items:
+        - text: "产品外观完好，无明显损伤"
+          level: 0
+        - text: "产品数量与合同约定一致"
+          level: 0
+        - text: "产品质量符合国家标准及合同约定"
+          level: 0
+        - text: "随附文件齐全（包含但不限于）："
+          level: 0
+          items:
+            - text: "产品合格证"
+              level: 1
+            - text: "使用说明书"
+              level: 1
+            - text: "保修卡"
+              level: 1
+
+    # 第四条
+    - type: "heading"
+      text: "第四条 违约责任"
+      level: 2
+      style: "条款标题"
+
+    - type: "paragraph"
+      text: "4.1 任何一方违反本合同约定的，应向守约方支付合同总额 5% 的违约金。"
+      style: "条款内容"
+
+    - type: "paragraph"
+      text: ""
+      style: "附注"
+      runs:
+        - text: "注："
+          font:
+            bold: true
+        - text: "违约金不足以弥补守约方实际损失的，违约方应另行赔偿差额部分。"
+
+    # 第五条
+    - type: "heading"
+      text: "第五条 争议解决"
+      level: 2
+      style: "条款标题"
+
+    - type: "paragraph"
+      text: "本合同在履行过程中发生的争议，由双方协商解决；协商不成的，提交甲方所在地人民法院诉讼解决。"
+      style: "条款内容"
+
+    # 第六条
+    - type: "heading"
+      text: "第六条 其他条款"
+      level: 2
+      style: "条款标题"
+
+    - type: "paragraph"
+      text: "6.1 本合同自双方签字盖章之日起生效，有效期至 {{ end_date }}。"
+      style: "条款内容"
+
+    - type: "paragraph"
+      text: "6.2 本合同一式四份，甲乙双方各执两份，具有同等法律效力。"
+      style: "条款内容"
+
+    - type: "break"
+      break_type: "page"
+
+    # 签署页
+    - type: "paragraph"
+      text: "（以下为签署页，无正文内容）"
+      style: "条款内容"
+
+    - type: "table"
+      rows: 6
+      cols: 2
+      col_widths: [7.0, 7.0]
+      borders:
+        all:
+          style: "single"
+          width: 0.5
+          color: "FFFFFF"
+      cells:
+        - { row: 0, col: 0, text: "甲方（盖章）：", shading: "F2F2F2" }
+        - { row: 0, col: 1, text: "乙方（盖章）：", shading: "F2F2F2" }
+        - { row: 1, col: 0, text: "" }
+        - { row: 1, col: 1, text: "" }
+        - { row: 2, col: 0, text: "法定代表人/授权代表：" }
+        - { row: 2, col: 1, text: "法定代表人/授权代表：" }
+        - { row: 3, col: 0, text: "" }
+        - { row: 3, col: 1, text: "" }
+        - { row: 4, col: 0, text: "签署日期：    年  月  日" }
+        - { row: 4, col: 1, text: "签署日期：    年  月  日" }
+        - { row: 5, col: 0, text: "联系地址：" }
+        - { row: 5, col: 1, text: "联系地址：" }

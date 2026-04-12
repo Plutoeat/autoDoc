@@ -1,0 +1,442 @@
+version: "1.0"
+
+document:
+  type: custom
+  metadata:
+    title: "关于开展2026年度信息安全专项检查的通知"
+    doc_number: "星辰科技〔2026〕行政字第012号"
+
+  page:
+    size: A4
+    orientation: portrait
+    margins:
+      top: 2.54
+      bottom: 2.54
+      left: 3.18
+      right: 3.18
+      header_distance: 1.5
+      footer_distance: 1.25
+
+  header:
+    default:
+      content:
+        - type: paragraph
+          text: "星辰科技股份有限公司"
+          style: Normal
+          alignment: center
+          runs:
+            - text: "星辰科技股份有限公司"
+              font:
+                cn: "黑体"
+                en: "Arial"
+                size: "五号"
+                bold: true
+                color: "1F4E79"
+    border:
+      style: single
+      width: 1.0
+      color: "1F4E79"
+      spacing: 1
+
+  footer:
+    default:
+      content:
+        - type: paragraph
+          text: ""
+          style: Normal
+          alignment: center
+          runs:
+            - text: "内部文件 - 机密 | 第 "
+              font:
+                cn: "宋体"
+                size: "小五"
+                color: "999999"
+                italic: true
+            - text: "PAGE"
+              type: page_number
+              font:
+                cn: "宋体"
+                size: "小五"
+                color: "999999"
+            - text: " 页"
+              font:
+                cn: "宋体"
+                size: "小五"
+                color: "999999"
+                italic: true
+
+  styles:
+    - name: "通知标题"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "黑体"
+        en: "Arial"
+        size: "小二"
+        bold: true
+        color: "1F4E79"
+      paragraph:
+        alignment: "居中"
+        space_before: 24
+        space_after: 12
+        line_spacing_rule: "固定值"
+        line_spacing: 32
+        keep_with_next: true
+        outline_level: 0
+
+    - name: "通知副标题"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "楷体"
+        en: "Arial"
+        size: "四号"
+        color: "666666"
+      paragraph:
+        alignment: "居中"
+        space_before: 0
+        space_after: 18
+        line_spacing_rule: "单倍行距"
+
+    - name: "通知正文"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "仿宋"
+        en: "Times New Roman"
+        size: "四号"
+        color: "000000"
+      paragraph:
+        alignment: "两端对齐"
+        first_line_indent: 2
+        space_before: 3
+        space_after: 3
+        line_spacing_rule: "1.5倍行距"
+
+    - name: "注释样式"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "楷体"
+        en: "Times New Roman"
+        size: "小四"
+        color: "666666"
+        italic: true
+      paragraph:
+        alignment: "左对齐"
+        first_line_indent: 2
+        space_before: 3
+        space_after: 3
+        line_spacing_rule: "单倍行距"
+        borders:
+          left:
+            style: single
+            width: 1.5
+            color: "CCCCCC"
+            spacing: 6
+
+    - name: "表格标题"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "黑体"
+        en: "Arial"
+        size: "小四"
+        bold: true
+        color: "FFFFFF"
+      paragraph:
+        alignment: "居中"
+        space_before: 2
+        space_after: 2
+
+    - name: "表格内容"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "仿宋"
+        en: "Times New Roman"
+        size: "小四"
+        color: "333333"
+      paragraph:
+        alignment: "居中"
+        space_before: 2
+        space_after: 2
+
+    - name: "附件标题"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "黑体"
+        en: "Arial"
+        size: "四号"
+        bold: true
+        color: "1F4E79"
+      paragraph:
+        alignment: "左对齐"
+        space_before: 18
+        space_after: 6
+        line_spacing_rule: "单倍行距"
+        keep_with_next: true
+        borders:
+          bottom:
+            style: single
+            width: 1.0
+            color: "1F4E79"
+            spacing: 4
+
+  content:
+    # ---- 标题 ----
+    - type: heading
+      text: "关于开展2026年度信息安全专项检查的通知"
+      level: 1
+      style: "通知标题"
+
+    # ---- 元信息 ----
+    - type: paragraph
+      text: "星辰科技〔2026〕行政字第012号 | 发文日期：2026年4月12日"
+      style: "通知副标题"
+
+    # ---- 正文 ----
+    - type: paragraph
+      text: "公司各部门、各分支机构："
+      style: "通知正文"
+      override:
+        first_line_indent: false
+        space_after: 6
+
+    - type: paragraph
+      text: "为进一步加强公司信息安全管理，防范网络安全风险，保障公司核心数据资产安全，根据《公司信息安全管理制度》（星辰科技〔2025〕信安字第003号）相关规定，经公司管理层研究决定，在全公司范围内开展2026年度信息安全专项检查工作。现将有关事项通知如下："
+      style: "通知正文"
+
+    # ---- 多级编号列表 ----
+    - type: list
+      list_type: ordered
+      items:
+        - text: "检查范围与对象"
+          level: 0
+          items:
+            - text: "总部各部门及所有分支机构的信息系统"
+              level: 1
+            - text: "涉及公司核心业务数据的第三方系统接口"
+              level: 1
+            - text: "远程办公终端及移动设备安全管理情况"
+              level: 1
+        - text: "检查内容"
+          level: 0
+          items:
+            - text: "系统账号权限管理和密码策略执行情况"
+              level: 1
+            - text: "数据备份与灾难恢复机制运行情况"
+              level: 1
+            - text: "网络安全设备配置和日志审计情况"
+              level: 1
+            - text: "员工信息安全意识和操作规范执行情况"
+              level: 1
+        - text: "时间安排"
+          level: 0
+          items:
+            - text: "自查阶段：2026年5月1日至5月31日"
+              level: 1
+            - text: "集中检查阶段：2026年6月1日至6月30日"
+              level: 1
+            - text: "整改阶段：2026年7月1日至7月31日"
+              level: 1
+            - text: "总结报告阶段：2026年8月1日至8月15日"
+              level: 1
+        - text: "工作要求"
+          level: 0
+          items:
+            - text: "各部门需指定一名信息安全联络员，统筹本部门检查工作"
+              level: 1
+            - text: "检查过程中发现的问题需形成书面记录并及时上报"
+              level: 1
+            - text: "整改措施需在规定时间内完成，并提交整改报告"
+              level: 1
+
+    # ---- 责任人/截止日期表 ----
+    - type: paragraph
+      text: "各阶段负责人及截止日期如下："
+      style: "通知正文"
+      override:
+        space_before: 12
+
+    - type: table
+      rows: 5
+      cols: 4
+      alignment: center
+      col_widths: [4.0, 3.5, 3.5, 3.0]
+      repeat_header: true
+      borders:
+        all:
+          style: single
+          width: 0.5
+          color: "1F4E79"
+      cells:
+        - row: 0
+          col: 0
+          text: "阶段"
+          style: "表格标题"
+          shading: "1F4E79"
+        - row: 0
+          col: 1
+          text: "负责人"
+          style: "表格标题"
+          shading: "1F4E79"
+        - row: 0
+          col: 2
+          text: "协办部门"
+          style: "表格标题"
+          shading: "1F4E79"
+        - row: 0
+          col: 3
+          text: "截止日期"
+          style: "表格标题"
+          shading: "1F4E79"
+        - row: 1
+          col: 0
+          text: "自查"
+          style: "表格内容"
+          shading: "EBF0FA"
+        - row: 1
+          col: 1
+          text: "各部门负责人"
+          style: "表格内容"
+          shading: "EBF0FA"
+        - row: 1
+          col: 2
+          text: "信息技术部"
+          style: "表格内容"
+          shading: "EBF0FA"
+        - row: 1
+          col: 3
+          text: "5月31日"
+          style: "表格内容"
+          shading: "EBF0FA"
+        - row: 2
+          col: 0
+          text: "集中检查"
+          style: "表格内容"
+        - row: 2
+          col: 1
+          text: "赵刚（信息技术部）"
+          style: "表格内容"
+        - row: 2
+          col: 2
+          text: "各部门配合"
+          style: "表格内容"
+        - row: 2
+          col: 3
+          text: "6月30日"
+          style: "表格内容"
+        - row: 3
+          col: 0
+          text: "整改落实"
+          style: "表格内容"
+          shading: "EBF0FA"
+        - row: 3
+          col: 1
+          text: "各部门负责人"
+          style: "表格内容"
+          shading: "EBF0FA"
+        - row: 3
+          col: 2
+          text: "信息技术部督办"
+          style: "表格内容"
+          shading: "EBF0FA"
+        - row: 3
+          col: 3
+          text: "7月31日"
+          style: "表格内容"
+          shading: "EBF0FA"
+        - row: 4
+          col: 0
+          text: "总结报告"
+          style: "表格内容"
+        - row: 4
+          col: 1
+          text: "赵刚（信息技术部）"
+          style: "表格内容"
+        - row: 4
+          col: 2
+          text: "行政管理部"
+          style: "表格内容"
+        - row: 4
+          col: 3
+          text: "8月15日"
+          style: "表格内容"
+
+    # ---- 注释说明 ----
+    - type: paragraph
+      text: "注：本次检查工作由信息技术部牵头组织，行政管理部协助。检查过程中涉及的机密信息须严格按照公司保密制度执行，未经授权不得对外披露检查内容及结果。"
+      style: "注释样式"
+      override:
+        space_before: 18
+
+    - type: paragraph
+      text: "对于在自查阶段主动发现并完成整改的安全隐患，不纳入年度考核扣分项；对于集中检查阶段发现的未整改问题，将按照《公司信息安全管理制度》相关条款进行处理。"
+      style: "注释样式"
+
+    # ---- 正文补充 ----
+    - type: paragraph
+      text: "请各部门高度重视本次信息安全专项检查工作，认真组织实施，确保检查工作取得实效。如有疑问，请联系信息技术部赵刚（分机号：8866）。"
+      style: "通知正文"
+      override:
+        space_before: 12
+
+    # ---- 落款 ----
+    - type: paragraph
+      text: "特此通知。"
+      style: "通知正文"
+      override:
+        space_before: 18
+        first_line_indent: false
+
+    - type: paragraph
+      text: "星辰科技股份有限公司"
+      style: "通知正文"
+      override:
+        alignment: "右对齐"
+        first_line_indent: false
+        space_before: 24
+        right_indent: 2.0
+
+    - type: paragraph
+      text: "行政管理部"
+      style: "通知正文"
+      override:
+        alignment: "右对齐"
+        first_line_indent: false
+        right_indent: 2.0
+
+    - type: paragraph
+      text: "2026年4月12日"
+      style: "通知正文"
+      override:
+        alignment: "右对齐"
+        first_line_indent: false
+        right_indent: 2.0
+        space_after: 18
+
+    # ---- 附件列表 ----
+    - type: paragraph
+      text: "附件"
+      style: "附件标题"
+
+    - type: list
+      list_type: ordered
+      items:
+        - text: "2026年度信息安全专项检查自查表"
+          level: 0
+        - text: "信息安全联络员登记表"
+          level: 0
+        - text: "安全隐患整改报告模板"
+          level: 0
+        - text: "《公司信息安全管理制度》（星辰科技〔2025〕信安字第003号）"
+          level: 0

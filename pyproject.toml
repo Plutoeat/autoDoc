@@ -1,0 +1,48 @@
+[project]
+name = "autodoc"
+version = "1.0.0"
+description = "YAML-driven Word document generation framework with full formatting control"
+requires-python = ">=3.13"
+dependencies = [
+    "python-docx>=1.2.0",
+    "pyyaml>=6.0.3",
+    "pydantic>=2.0",
+    "click>=8.0",
+    "docxtpl>=0.16.0",
+    "latex2mathml>=3.0",
+    "lxml>=4.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff",
+]
+
+[project.scripts]
+autodoc = "autodoc.cli.main:cli"
+
+[project.entry-points."autodoc.templates"]
+paper = "autodoc.plugins.builtin.paper_template:PaperTemplatePlugin"
+report = "autodoc.plugins.builtin.report_template:ReportTemplatePlugin"
+
+[project.entry-points."autodoc.postprocessors"]
+watermark = "autodoc.plugins.builtin.watermark_postprocessor:WatermarkPlugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+autodoc = ["resources/*"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.10",
+]

@@ -1,0 +1,457 @@
+version: "1.0"
+
+document:
+  type: custom
+  metadata:
+    title: "2026年度科技创新峰会邀请函"
+    organizer: "中国科技创新协会"
+
+  page:
+    size: A4
+    orientation: portrait
+    margins:
+      top: 3.0
+      bottom: 3.0
+      left: 3.0
+      right: 3.0
+      header_distance: 1.5
+      footer_distance: 1.5
+    page_borders:
+      top:
+        style: single
+        width: 2.0
+        color: "8B4513"
+        spacing: 24
+      bottom:
+        style: single
+        width: 2.0
+        color: "8B4513"
+        spacing: 24
+      left:
+        style: single
+        width: 2.0
+        color: "8B4513"
+        spacing: 24
+      right:
+        style: single
+        width: 2.0
+        color: "8B4513"
+        spacing: 24
+
+  styles:
+    - name: "邀请函标题"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "华文行楷"
+        en: "Georgia"
+        size: "一号"
+        bold: true
+        color: "8B4513"
+        spacing: 6.0
+        underline: false
+      paragraph:
+        alignment: "居中"
+        space_before: 48
+        space_after: 24
+        line_spacing_rule: "固定值"
+        line_spacing: 48
+
+    - name: "邀请函副标题"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "华文楷体"
+        en: "Georgia"
+        size: "三号"
+        color: "A0522D"
+        italic: true
+        small_caps: false
+      paragraph:
+        alignment: "居中"
+        space_before: 6
+        space_after: 18
+        line_spacing_rule: "1.5倍行距"
+
+    - name: "邀请正文"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "楷体"
+        en: "Garamond"
+        size: "四号"
+        color: "333333"
+      paragraph:
+        alignment: "两端对齐"
+        first_line_indent: 2
+        space_before: 6
+        space_after: 6
+        line_spacing_rule: "1.5倍行距"
+
+    - name: "议程表头"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "黑体"
+        en: "Georgia"
+        size: "小四"
+        bold: true
+        color: "FFFFFF"
+      paragraph:
+        alignment: "居中"
+        space_before: 2
+        space_after: 2
+
+    - name: "议程内容"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "楷体"
+        en: "Garamond"
+        size: "小四"
+        color: "333333"
+      paragraph:
+        alignment: "居中"
+        space_before: 2
+        space_after: 2
+
+    - name: "RSVP样式"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "楷体"
+        en: "Garamond"
+        size: "四号"
+        color: "8B4513"
+        bold: true
+        italic: true
+      paragraph:
+        alignment: "居中"
+        space_before: 18
+        space_after: 6
+        line_spacing_rule: "1.5倍行距"
+        borders:
+          top:
+            style: single
+            width: 0.5
+            color: "D2B48C"
+            spacing: 12
+          bottom:
+            style: single
+            width: 0.5
+            color: "D2B48C"
+            spacing: 12
+
+    - name: "签名落款"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "华文行楷"
+        en: "Georgia"
+        size: "四号"
+        color: "8B4513"
+      paragraph:
+        alignment: "右对齐"
+        space_before: 6
+        space_after: 3
+        right_indent: 1.0
+
+  content:
+    # ---- 装饰图标 ----
+    - type: image
+      path: "./logo.png"
+      width: 3.0
+      height: 3.0
+      placement: inline
+      alt_text: "峰会徽标"
+
+    # ---- 标题 ----
+    - type: paragraph
+      text: "邀  请  函"
+      style: "邀请函标题"
+
+    - type: paragraph
+      text: "INVITATION"
+      style: "邀请函副标题"
+
+    # ---- 分隔空行 ----
+    - type: paragraph
+      text: ""
+      style: "邀请正文"
+      override:
+        space_before: 12
+        space_after: 12
+
+    # ---- 称呼 ----
+    - type: paragraph
+      text: "尊敬的嘉宾："
+      style: "邀请正文"
+      override:
+        first_line_indent: false
+        space_after: 12
+
+    # ---- 正文 ----
+    - type: paragraph
+      text: "我们诚挚地邀请您参加由中国科技创新协会主办的「2026年度科技创新峰会」。本次峰会汇聚了国内外顶尖的科技领军人物、学术专家和行业精英，共同探讨人工智能、量子计算、生物技术等前沿领域的最新突破与未来趋势。"
+      style: "邀请正文"
+
+    - type: paragraph
+      text: "峰会将为与会嘉宾提供深度交流与合作的平台，通过主旨演讲、圆桌讨论和创新展览等多种形式，激发跨领域的思想碰撞与协同创新。"
+      style: "邀请正文"
+
+    # ---- 活动详情 ----
+    - type: paragraph
+      text: ""
+      style: "邀请正文"
+      override:
+        first_line_indent: false
+        space_before: 12
+      runs:
+        - text: "时    间："
+          font:
+            cn: "黑体"
+            size: "四号"
+            bold: true
+            color: "8B4513"
+        - text: "2026年5月20日 - 22日（周三至周五）"
+          font:
+            cn: "楷体"
+            size: "四号"
+
+    - type: paragraph
+      text: ""
+      style: "邀请正文"
+      override:
+        first_line_indent: false
+      runs:
+        - text: "地    点："
+          font:
+            cn: "黑体"
+            size: "四号"
+            bold: true
+            color: "8B4513"
+        - text: "北京国家会议中心（北京市朝阳区天辰东路7号）"
+          font:
+            cn: "楷体"
+            size: "四号"
+
+    - type: paragraph
+      text: ""
+      style: "邀请正文"
+      override:
+        first_line_indent: false
+      runs:
+        - text: "主    题："
+          font:
+            cn: "黑体"
+            size: "四号"
+            bold: true
+            color: "8B4513"
+        - text: "「智启未来 -- 科技赋能新时代」"
+          font:
+            cn: "楷体"
+            size: "四号"
+            italic: true
+
+    # ---- 会议议程表 ----
+    - type: paragraph
+      text: ""
+      style: "邀请正文"
+      override:
+        space_before: 18
+        space_after: 6
+        first_line_indent: false
+        alignment: "居中"
+      runs:
+        - text: "会 议 议 程"
+          font:
+            cn: "黑体"
+            size: "四号"
+            bold: true
+            color: "8B4513"
+            spacing: 2.0
+
+    - type: table
+      rows: 7
+      cols: 3
+      alignment: center
+      col_widths: [3.5, 5.0, 5.5]
+      borders:
+        all:
+          style: single
+          width: 0.5
+          color: "D2B48C"
+      cells:
+        - row: 0
+          col: 0
+          text: "时间"
+          style: "议程表头"
+          shading: "8B4513"
+        - row: 0
+          col: 1
+          text: "内容"
+          style: "议程表头"
+          shading: "8B4513"
+        - row: 0
+          col: 2
+          text: "主讲人/地点"
+          style: "议程表头"
+          shading: "8B4513"
+        - row: 1
+          col: 0
+          text: "5月20日 上午"
+          style: "议程内容"
+          shading: "FFF8F0"
+        - row: 1
+          col: 1
+          text: "开幕式及主旨演讲"
+          style: "议程内容"
+          shading: "FFF8F0"
+        - row: 1
+          col: 2
+          text: "大会堂A厅"
+          style: "议程内容"
+          shading: "FFF8F0"
+        - row: 2
+          col: 0
+          text: "5月20日 下午"
+          style: "议程内容"
+        - row: 2
+          col: 1
+          text: "AI与未来产业论坛"
+          style: "议程内容"
+        - row: 2
+          col: 2
+          text: "分论坛厅B1"
+          style: "议程内容"
+        - row: 3
+          col: 0
+          text: "5月21日 上午"
+          style: "议程内容"
+          shading: "FFF8F0"
+        - row: 3
+          col: 1
+          text: "量子计算前沿研讨"
+          style: "议程内容"
+          shading: "FFF8F0"
+        - row: 3
+          col: 2
+          text: "分论坛厅B2"
+          style: "议程内容"
+          shading: "FFF8F0"
+        - row: 4
+          col: 0
+          text: "5月21日 下午"
+          style: "议程内容"
+        - row: 4
+          col: 1
+          text: "生物技术创新展览"
+          style: "议程内容"
+        - row: 4
+          col: 2
+          text: "展览中心C厅"
+          style: "议程内容"
+        - row: 5
+          col: 0
+          text: "5月22日 上午"
+          style: "议程内容"
+          shading: "FFF8F0"
+        - row: 5
+          col: 1
+          text: "圆桌讨论：跨领域协同"
+          style: "议程内容"
+          shading: "FFF8F0"
+        - row: 5
+          col: 2
+          text: "大会堂A厅"
+          style: "议程内容"
+          shading: "FFF8F0"
+        - row: 6
+          col: 0
+          text: "5月22日 下午"
+          style: "议程内容"
+        - row: 6
+          col: 1
+          text: "闭幕式及颁奖典礼"
+          style: "议程内容"
+        - row: 6
+          col: 2
+          text: "大会堂A厅"
+          style: "议程内容"
+
+    # ---- RSVP ----
+    - type: paragraph
+      text: "敬请回复"
+      style: "RSVP样式"
+
+    - type: paragraph
+      text: ""
+      style: "邀请正文"
+      override:
+        alignment: "居中"
+        first_line_indent: false
+      runs:
+        - text: "请于 "
+          font:
+            cn: "楷体"
+            size: "四号"
+        - text: "2026年5月10日"
+          font:
+            cn: "楷体"
+            size: "四号"
+            bold: true
+            underline: true
+            color: "8B4513"
+        - text: " 前回复确认出席。"
+          font:
+            cn: "楷体"
+            size: "四号"
+
+    - type: paragraph
+      text: ""
+      style: "邀请正文"
+      override:
+        alignment: "居中"
+        first_line_indent: false
+      runs:
+        - text: "联系方式："
+          font:
+            cn: "楷体"
+            size: "四号"
+            bold: true
+        - text: "summit2026@cstia.org.cn | 电话 010-88889999"
+          font:
+            cn: "楷体"
+            size: "四号"
+
+    # ---- 签名 ----
+    - type: paragraph
+      text: ""
+      style: "邀请正文"
+      override:
+        space_before: 36
+
+    - type: paragraph
+      text: "顺祝商祺"
+      style: "签名落款"
+
+    - type: paragraph
+      text: ""
+      style: "签名落款"
+      override:
+        space_before: 12
+
+    - type: paragraph
+      text: "中国科技创新协会"
+      style: "签名落款"
+
+    - type: paragraph
+      text: "2026年4月12日"
+      style: "签名落款"

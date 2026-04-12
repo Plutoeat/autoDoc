@@ -1,0 +1,405 @@
+version: "1.0"
+document:
+  type: "legal"
+  page:
+    size: "A4"
+    orientation: "portrait"
+    margins:
+      top: 3.0
+      bottom: 2.5
+      left: 3.0
+      right: 2.5
+
+  styles:
+    - name: "文书标题"
+      method: "add"
+      base_style: "Heading 1"
+      font:
+        cn: "黑体"
+        en: "Arial"
+        size: "小二"
+        bold: true
+      paragraph:
+        alignment: "居中"
+        space_before: 36
+        space_after: 24
+        line_spacing_rule: "固定值"
+        line_spacing: 28
+
+    - name: "案号"
+      method: "add"
+      base_style: "Normal"
+      font:
+        cn: "仿宋"
+        size: "四号"
+      paragraph:
+        alignment: "居中"
+        space_after: 18
+
+    - name: "文书正文"
+      method: "add"
+      base_style: "Normal"
+      font:
+        cn: "仿宋"
+        en: "Times New Roman"
+        size: "四号"
+      paragraph:
+        alignment: "两端对齐"
+        first_line_indent: "2chars"
+        line_spacing_rule: "固定值"
+        line_spacing: 28
+        space_after: 0
+
+    - name: "当事人信息"
+      method: "add"
+      base_style: "Normal"
+      font:
+        cn: "仿宋"
+        size: "四号"
+      paragraph:
+        alignment: "左对齐"
+        line_spacing_rule: "固定值"
+        line_spacing: 28
+        left_indent: 0
+
+    - name: "小标题"
+      method: "add"
+      base_style: "Heading 2"
+      font:
+        cn: "黑体"
+        size: "四号"
+        bold: true
+      paragraph:
+        alignment: "左对齐"
+        first_line_indent: "2chars"
+        space_before: 12
+        space_after: 6
+        line_spacing_rule: "固定值"
+        line_spacing: 28
+        keep_with_next: true
+
+    - name: "法条引用"
+      method: "add"
+      base_style: "Normal"
+      font:
+        cn: "楷体"
+        size: "四号"
+        italic: true
+      paragraph:
+        alignment: "两端对齐"
+        left_indent: 28
+        right_indent: 28
+        space_before: 6
+        space_after: 6
+        line_spacing_rule: "固定值"
+        line_spacing: 26
+        shading: "F5F5F5"
+        borders:
+          left:
+            style: "single"
+            width: 2.0
+            color: "333333"
+
+    - name: "落款"
+      method: "add"
+      base_style: "Normal"
+      font:
+        cn: "仿宋"
+        size: "四号"
+      paragraph:
+        alignment: "右对齐"
+        line_spacing_rule: "固定值"
+        line_spacing: 28
+        space_before: 36
+
+    - name: "附件标题"
+      method: "add"
+      base_style: "Normal"
+      font:
+        cn: "黑体"
+        size: "小四"
+        bold: true
+      paragraph:
+        alignment: "左对齐"
+        space_before: 24
+        space_after: 6
+        borders:
+          bottom:
+            style: "single"
+            width: 1.0
+            color: "000000"
+
+  header:
+    default:
+      content:
+        - type: "paragraph"
+          text: "{{ court_name }}"
+    border:
+      style: "single"
+      width: 0.5
+      color: "000000"
+
+  footer:
+    default:
+      content:
+        - type: "paragraph"
+          text: ""
+          runs:
+            - text: "— "
+            - text: "PAGE_NUMBER"
+            - text: " —"
+
+  content:
+    # 文书标题
+    - type: "heading"
+      text: "民 事 判 决 书"
+      level: 1
+      style: "文书标题"
+
+    # 案号
+    - type: "paragraph"
+      text: "（{{ year }}）{{ court_code }}民初字第{{ case_number }}号"
+      style: "案号"
+
+    # 当事人信息
+    - type: "paragraph"
+      text: ""
+      style: "当事人信息"
+      runs:
+        - text: "原告："
+          font:
+            bold: true
+        - text: "{{ plaintiff_name }}，{{ plaintiff_gender }}，{{ plaintiff_birth }}出生，{{ plaintiff_ethnicity }}族，住{{ plaintiff_address }}。"
+
+    - type: "paragraph"
+      text: ""
+      style: "当事人信息"
+      runs:
+        - text: "委托诉讼代理人："
+          font:
+            bold: true
+        - text: "{{ plaintiff_lawyer }}，{{ plaintiff_law_firm }}律师。"
+
+    - type: "paragraph"
+      text: ""
+      style: "当事人信息"
+      runs:
+        - text: "被告："
+          font:
+            bold: true
+        - text: "{{ defendant_name }}，住所地{{ defendant_address }}。"
+
+    - type: "paragraph"
+      text: ""
+      style: "当事人信息"
+      runs:
+        - text: "法定代表人："
+          font:
+            bold: true
+        - text: "{{ defendant_legal_rep }}，职务{{ defendant_legal_rep_title }}。"
+
+    # 案件由来
+    - type: "paragraph"
+      text: "原告{{ plaintiff_name }}与被告{{ defendant_name }}{{ case_type }}纠纷一案，本院于{{ filing_date }}立案后，依法适用{{ procedure }}程序，公开开庭进行了审理。原告{{ plaintiff_name }}及其委托诉讼代理人{{ plaintiff_lawyer }}、被告{{ defendant_name }}的法定代表人{{ defendant_legal_rep }}到庭参加诉讼。本案现已审理终结。"
+      style: "文书正文"
+
+    # 原告诉称
+    - type: "heading"
+      text: "一、原告诉称"
+      level: 2
+      style: "小标题"
+
+    - type: "paragraph"
+      text: "{{ plaintiff_claim }}"
+      style: "文书正文"
+
+    - type: "paragraph"
+      text: "原告向本院提出诉讼请求："
+      style: "文书正文"
+
+    - type: "list"
+      list_type: "number"
+      items:
+        - text: "判令被告向原告支付货款人民币{{ claim_amount }}元；"
+          level: 0
+        - text: "判令被告向原告支付逾期付款利息（以{{ claim_amount }}元为基数，自{{ interest_start_date }}起至实际付清之日止，按同期全国银行间同业拆借中心公布的贷款市场报价利率计算）；"
+          level: 0
+          paragraphs:
+            - text: "利息计算依据：根据《最高人民法院关于审理民间借贷案件适用法律若干问题的规定》第二十五条之规定。"
+        - text: "判令被告承担本案诉讼费用。"
+          level: 0
+
+    # 被告辩称
+    - type: "heading"
+      text: "二、被告辩称"
+      level: 2
+      style: "小标题"
+
+    - type: "paragraph"
+      text: "{{ defendant_defense }}"
+      style: "文书正文"
+
+    # 本院查明
+    - type: "heading"
+      text: "三、本院查明"
+      level: 2
+      style: "小标题"
+
+    - type: "paragraph"
+      text: "经审理查明：{{ court_findings }}"
+      style: "文书正文"
+
+    - type: "paragraph"
+      text: "上述事实，有以下证据证实："
+      style: "文书正文"
+
+    # 证据清单表格
+    - type: "table"
+      rows: 5
+      cols: 4
+      col_widths: [1.5, 4.0, 5.0, 3.0]
+      alignment: "center"
+      repeat_header: true
+      borders:
+        all:
+          style: "single"
+          width: 0.5
+          color: "000000"
+      cells:
+        - { row: 0, col: 0, text: "编号", shading: "E8E8E8", vertical_alignment: "center" }
+        - { row: 0, col: 1, text: "证据名称", shading: "E8E8E8", vertical_alignment: "center" }
+        - { row: 0, col: 2, text: "证明内容", shading: "E8E8E8", vertical_alignment: "center" }
+        - { row: 0, col: 3, text: "提交方", shading: "E8E8E8", vertical_alignment: "center" }
+        - { row: 1, col: 0, text: "1" }
+        - { row: 1, col: 1, text: "《产品购销合同》" }
+        - { row: 1, col: 2, text: "证明双方之间存在买卖合同关系" }
+        - { row: 1, col: 3, text: "原告" }
+        - { row: 2, col: 0, text: "2" }
+        - { row: 2, col: 1, text: "《送货单》（5份）" }
+        - { row: 2, col: 2, text: "证明原告已按约交付货物" }
+        - { row: 2, col: 3, text: "原告" }
+        - { row: 3, col: 0, text: "3" }
+        - { row: 3, col: 1, text: "《对账函》" }
+        - { row: 3, col: 2, text: "证明被告确认欠款金额" }
+        - { row: 3, col: 3, text: "原告" }
+        - { row: 4, col: 0, text: "4" }
+        - { row: 4, col: 1, text: "《付款凭证》（3份）" }
+        - { row: 4, col: 2, text: "证明被告已部分付款" }
+        - { row: 4, col: 3, text: "被告" }
+      caption:
+        text: "本案证据清单"
+        category: "table"
+        position: "above"
+
+    # 本院认为
+    - type: "heading"
+      text: "四、本院认为"
+      level: 2
+      style: "小标题"
+
+    - type: "paragraph"
+      text: "本院认为，原告与被告之间的买卖合同关系合法有效。被告收到货物后未按约定期限支付货款，已构成违约，应承担相应的违约责任。"
+      style: "文书正文"
+
+    # 法条引用
+    - type: "paragraph"
+      text: '《中华人民共和国民法典》第五百七十七条规定："当事人一方不履行合同义务或者履行合同义务不符合约定的，应当承担继续履行、采取补救措施或者赔偿损失等违约责任。"'
+      style: "法条引用"
+
+    - type: "paragraph"
+      text: '《中华人民共和国民法典》第五百八十四条规定："当事人一方不履行合同义务或者履行合同义务不符合约定，造成对方损失的，损失赔偿额应当相当于因违约所造成的损失。"'
+      style: "法条引用"
+
+    - type: "paragraph"
+      text: "综上，原告的诉讼请求于法有据，本院予以支持。"
+      style: "文书正文"
+
+    # 判决主文
+    - type: "heading"
+      text: "五、判决如下"
+      level: 2
+      style: "小标题"
+
+    - type: "paragraph"
+      text: "依照《中华人民共和国民法典》第五百零九条、第五百七十七条、第五百八十四条，《中华人民共和国民事诉讼法》第一百四十五条之规定，判决如下："
+      style: "文书正文"
+
+    - type: "list"
+      list_type: "number"
+      items:
+        - text: ""
+          level: 0
+          runs:
+            - text: "被告{{ defendant_name }}于本判决生效之日起十五日内向原告{{ plaintiff_name }}支付货款人民币"
+            - text: "{{ judgment_amount }}元"
+              font:
+                bold: true
+                underline: "single"
+            - text: "；"
+        - text: "被告{{ defendant_name }}于本判决生效之日起十五日内向原告{{ plaintiff_name }}支付逾期付款利息（计算方式同诉讼请求第二项）；"
+          level: 0
+        - text: "案件受理费{{ court_fee }}元，由被告{{ defendant_name }}负担。"
+          level: 0
+
+    - type: "paragraph"
+      text: "如不服本判决，可在判决书送达之日起十五日内，向本院递交上诉状，并按对方当事人的人数提出副本，上诉于{{ appeal_court_name }}。"
+      style: "文书正文"
+
+    # 落款
+    - type: "paragraph"
+      text: ""
+      style: "落款"
+      runs:
+        - text: "审　判　长　　"
+        - text: "{{ judge_name }}"
+          font:
+            underline: "single"
+
+    - type: "paragraph"
+      text: ""
+      style: "落款"
+      runs:
+        - text: "审　判　员　　"
+        - text: "{{ judge_2_name }}"
+          font:
+            underline: "single"
+
+    - type: "paragraph"
+      text: ""
+      style: "落款"
+      runs:
+        - text: "人民陪审员　　"
+        - text: "{{ juror_name }}"
+          font:
+            underline: "single"
+
+    - type: "paragraph"
+      text: "{{ judgment_date }}"
+      style: "落款"
+
+    - type: "paragraph"
+      text: ""
+      style: "落款"
+      runs:
+        - text: "书　记　员　　"
+        - text: "{{ clerk_name }}"
+          font:
+            underline: "single"
+
+    # 附件
+    - type: "break"
+      break_type: "page"
+
+    - type: "paragraph"
+      text: "附件"
+      style: "附件标题"
+
+    - type: "list"
+      list_type: "number"
+      items:
+        - text: "相关法律条文"
+          level: 0
+        - text: "诉讼费用计算说明"
+          level: 0
+        - text: "上诉须知"
+          level: 0

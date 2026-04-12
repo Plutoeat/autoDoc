@@ -1,0 +1,644 @@
+version: "1.0"
+
+document:
+  type: paper
+  metadata:
+    title: "基于深度学习的图像分类方法研究"
+    author: "张三"
+    date: "2026年4月"
+
+  page:
+    size: A4
+    orientation: portrait
+    margins:
+      top: 2.54
+      bottom: 2.54
+      left: 3.18
+      right: 3.18
+      header_distance: 1.5
+      footer_distance: 1.25
+
+  cover:
+    show_header: false
+    show_footer: false
+    page_break_after: true
+    elements:
+      - type: image
+        path: "./logo.png"
+        width: 4.0
+        height: 4.0
+        alignment: center
+      - type: spacer
+        height: 2.0
+      - type: text
+        text: "本科毕业论文（设计）"
+        alignment: center
+        font:
+          cn: "黑体"
+          size: "小一"
+          bold: true
+          color: "000000"
+        spacing_after: 24
+      - type: text
+        text: "基于深度学习的图像分类方法研究"
+        alignment: center
+        font:
+          cn: "宋体"
+          size: "小二"
+          bold: true
+          color: "000000"
+        spacing_before: 12
+        spacing_after: 36
+      - type: line
+        width: 12.0
+        style: single
+        weight: 1.5
+        color: "000000"
+        alignment: center
+      - type: spacer
+        height: 1.5
+      - type: field_table
+        alignment: center
+        label_width: 4.0
+        value_width: 8.0
+        row_spacing: 14
+        underline_style: single
+        fields:
+          - label: "学    院"
+            value: "计算机科学与技术学院"
+          - label: "专    业"
+            value: "计算机科学与技术"
+          - label: "姓    名"
+            value: "张三"
+          - label: "学    号"
+            value: "2022010001"
+          - label: "指导教师"
+            value: "李四 教授"
+          - label: "完成日期"
+            value: "2026年4月"
+
+  header:
+    default:
+      content:
+        - type: paragraph
+          text: "基于深度学习的图像分类方法研究"
+          style: Normal
+          alignment: center
+    border:
+      style: single
+      width: 0.75
+      color: "000000"
+      spacing: 1
+
+  footer:
+    default:
+      content:
+        - type: paragraph
+          text: ""
+          style: Normal
+          alignment: center
+          runs:
+            - text: "第 "
+              font:
+                cn: "宋体"
+                size: "五号"
+            - text: "PAGE"
+              type: page_number
+              font:
+                cn: "宋体"
+                size: "五号"
+            - text: " 页"
+              font:
+                cn: "宋体"
+                size: "五号"
+
+  toc:
+    title: "目    录"
+    title_style: "论文标题1"
+    depth: 3
+    show_page_numbers: true
+    hyperlinks: true
+
+  styles:
+    - name: "论文标题1"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "黑体"
+        en: "Times New Roman"
+        size: "小二"
+        bold: true
+        color: "000000"
+      paragraph:
+        alignment: "居中"
+        space_before: 24
+        space_after: 18
+        line_spacing_rule: "固定值"
+        line_spacing: 28
+        keep_with_next: true
+        outline_level: 0
+
+    - name: "论文标题2"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "黑体"
+        en: "Times New Roman"
+        size: "小三"
+        bold: true
+        color: "000000"
+      paragraph:
+        alignment: "左对齐"
+        space_before: 18
+        space_after: 12
+        line_spacing_rule: "固定值"
+        line_spacing: 24
+        keep_with_next: true
+        outline_level: 1
+
+    - name: "论文标题3"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "黑体"
+        en: "Times New Roman"
+        size: "四号"
+        bold: true
+        color: "000000"
+      paragraph:
+        alignment: "左对齐"
+        space_before: 12
+        space_after: 6
+        line_spacing_rule: "固定值"
+        line_spacing: 22
+        keep_with_next: true
+        outline_level: 2
+
+    - name: "摘要"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "黑体"
+        en: "Times New Roman"
+        size: "小二"
+        bold: true
+        color: "000000"
+      paragraph:
+        alignment: "居中"
+        space_before: 24
+        space_after: 18
+        line_spacing_rule: "固定值"
+        line_spacing: 28
+
+    - name: "Normal"
+      method: modify
+      type: paragraph
+      font:
+        cn: "宋体"
+        en: "Times New Roman"
+        size: "小四"
+        color: "000000"
+      paragraph:
+        alignment: "两端对齐"
+        first_line_indent: 2
+        line_spacing_rule: "固定值"
+        line_spacing: 22
+        widow_orphan_control: true
+
+    - name: "关键词"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "宋体"
+        en: "Times New Roman"
+        size: "小四"
+        bold: false
+        color: "000000"
+      paragraph:
+        alignment: "左对齐"
+        first_line_indent: 2
+        space_before: 12
+        space_after: 6
+        line_spacing_rule: "固定值"
+        line_spacing: 22
+
+    - name: "图表公式"
+      method: add
+      base_style: Normal
+      type: paragraph
+      font:
+        cn: "宋体"
+        en: "Times New Roman"
+        size: "五号"
+        color: "000000"
+      paragraph:
+        alignment: "居中"
+        space_before: 6
+        space_after: 6
+        line_spacing_rule: "固定值"
+        line_spacing: 20
+
+  content:
+    # ---- 中文摘要 ----
+    - type: paragraph
+      text: "摘  要"
+      style: "摘要"
+
+    - type: paragraph
+      text: "随着深度学习技术的快速发展，卷积神经网络（CNN）在图像分类任务中取得了显著的成果。本文针对传统图像分类方法在复杂场景下准确率不高的问题，提出了一种基于改进残差网络的图像分类方法。该方法通过引入注意力机制模块，增强了网络对关键特征的提取能力，有效提升了分类精度。"
+      style: Normal
+
+    - type: paragraph
+      text: "实验结果表明，本文提出的方法在CIFAR-10和ImageNet数据集上分别达到了96.8%和78.5%的分类准确率，相比基准模型有明显提升。本文还对模型的鲁棒性和泛化能力进行了深入分析，验证了所提方法的有效性和实用性。"
+      style: Normal
+
+    - type: paragraph
+      text: ""
+      style: "关键词"
+      runs:
+        - text: "关键词："
+          font:
+            cn: "黑体"
+            size: "小四"
+            bold: true
+        - text: "深度学习；图像分类；卷积神经网络；注意力机制；残差网络"
+          font:
+            cn: "宋体"
+            size: "小四"
+
+    # ---- Section break before English abstract ----
+    - type: section
+      break_type: new_page
+
+    # ---- 英文摘要 ----
+    - type: paragraph
+      text: "Abstract"
+      style: "摘要"
+
+    - type: paragraph
+      text: "With the rapid development of deep learning technology, Convolutional Neural Networks (CNNs) have achieved remarkable results in image classification tasks. This paper addresses the problem of low accuracy in traditional image classification methods under complex scenarios and proposes an improved residual network-based image classification method. By introducing an attention mechanism module, the network's ability to extract key features is enhanced, effectively improving classification accuracy."
+      style: Normal
+
+    - type: paragraph
+      text: ""
+      style: "关键词"
+      runs:
+        - text: "Keywords: "
+          font:
+            en: "Times New Roman"
+            size: "小四"
+            bold: true
+        - text: "Deep Learning; Image Classification; CNN; Attention Mechanism; Residual Network"
+          font:
+            en: "Times New Roman"
+            size: "小四"
+
+    # ---- Section break before TOC ----
+    - type: section
+      break_type: new_page
+
+    # ---- 目录插入点 ----
+    - type: toc_insert
+
+    # ---- Section break before main body ----
+    - type: section
+      break_type: new_page
+
+    # ---- 第一章 绪论 ----
+    - type: heading
+      text: "第一章 绪论"
+      level: 1
+      style: "论文标题1"
+
+    - type: heading
+      text: "1.1 研究背景与意义"
+      level: 2
+      style: "论文标题2"
+
+    - type: paragraph
+      text: "图像分类是计算机视觉领域最基础也是最重要的研究课题之一。随着互联网和移动设备的普及，每天产生的图像数据量呈指数级增长，如何高效、准确地对海量图像进行自动分类成为亟需解决的关键问题。"
+      style: Normal
+
+    - type: paragraph
+      text: "近年来，深度学习特别是卷积神经网络的发展为图像分类带来了革命性的突破。从AlexNet到VGG，再到ResNet和EfficientNet，网络结构不断演进，分类性能持续提升。"
+      style: Normal
+
+    - type: heading
+      text: "1.2 国内外研究现状"
+      level: 2
+      style: "论文标题2"
+
+    - type: paragraph
+      text: "在图像分类领域，国内外学者进行了大量的研究工作。主要的研究方向包括："
+      style: Normal
+
+    - type: list
+      list_type: ordered
+      items:
+        - text: "基于手工特征的传统方法，如HOG、SIFT等特征描述子"
+          level: 0
+        - text: "基于浅层学习的方法，如SVM、随机森林等"
+          level: 0
+        - text: "基于深度学习的方法，包括CNN、Vision Transformer等"
+          level: 0
+        - text: "混合方法，结合传统特征与深度特征"
+          level: 0
+
+    # ---- 第二章 相关理论 ----
+    - type: heading
+      text: "第二章 相关理论基础"
+      level: 1
+      style: "论文标题1"
+
+    - type: heading
+      text: "2.1 卷积神经网络"
+      level: 2
+      style: "论文标题2"
+
+    - type: paragraph
+      text: "卷积神经网络是一种专门用于处理具有网格结构数据的深度学习模型。其核心思想是利用卷积操作提取输入数据的局部特征，并通过多层卷积和池化操作逐步抽象出高层语义信息。"
+      style: Normal
+
+    - type: heading
+      text: "2.1.1 卷积层"
+      level: 3
+      style: "论文标题3"
+
+    - type: paragraph
+      text: "卷积层是CNN的核心组件，其数学表达式如下："
+      style: Normal
+
+    - type: formula
+      latex: "y_{i,j} = \\sum_{m}\\sum_{n} w_{m,n} \\cdot x_{i+m,j+n} + b"
+      display: block
+      caption:
+        text: "卷积运算公式"
+        category: equation
+        position: below
+        chapter_prefix: true
+        chapter_level: 1
+        separator: "-"
+
+    - type: paragraph
+      text: "其中，w表示卷积核权重，x表示输入特征图，b为偏置项。"
+      style: Normal
+
+    - type: heading
+      text: "2.2 注意力机制"
+      level: 2
+      style: "论文标题2"
+
+    - type: paragraph
+      text: "注意力机制能够让网络自适应地关注输入中最重要的部分。常见的注意力机制分类如下表所示："
+      style: Normal
+
+    - type: table
+      rows: 4
+      cols: 3
+      style: Normal
+      alignment: center
+      col_widths: [4.0, 5.0, 5.0]
+      repeat_header: true
+      caption:
+        text: "常见注意力机制比较"
+        category: table
+        position: above
+        chapter_prefix: true
+        chapter_level: 1
+        separator: "-"
+      cells:
+        - row: 0
+          col: 0
+          text: "注意力类型"
+          style: "图表公式"
+          shading: "D9E2F3"
+        - row: 0
+          col: 1
+          text: "代表方法"
+          style: "图表公式"
+          shading: "D9E2F3"
+        - row: 0
+          col: 2
+          text: "主要特点"
+          style: "图表公式"
+          shading: "D9E2F3"
+        - row: 1
+          col: 0
+          text: "通道注意力"
+        - row: 1
+          col: 1
+          text: "SE-Net"
+        - row: 1
+          col: 2
+          text: "建模通道间依赖关系"
+        - row: 2
+          col: 0
+          text: "空间注意力"
+        - row: 2
+          col: 1
+          text: "CBAM"
+        - row: 2
+          col: 2
+          text: "关注空间位置重要性"
+        - row: 3
+          col: 0
+          text: "自注意力"
+        - row: 3
+          col: 1
+          text: "Transformer"
+        - row: 3
+          col: 2
+          text: "全局依赖建模"
+
+    # ---- 第三章 方法 ----
+    - type: heading
+      text: "第三章 基于改进残差网络的图像分类方法"
+      level: 1
+      style: "论文标题1"
+
+    - type: paragraph
+      text: "本章详细介绍所提出的改进残差网络结构。网络整体架构如下图所示："
+      style: Normal
+
+    - type: image
+      path: "./figure1.png"
+      width: 12.0
+      placement: inline
+      alt_text: "改进残差网络结构示意图"
+      caption:
+        text: "改进残差网络整体架构"
+        category: figure
+        position: below
+        chapter_prefix: true
+        chapter_level: 1
+        separator: "-"
+
+    - type: paragraph
+      text: "本文在标准残差块的基础上引入了轻量级注意力模块，通过自适应特征重标定来增强有效特征的表达。该模块的计算开销极小，仅增加了约0.5%的参数量。"
+      style: Normal
+
+    # ---- 第四章 实验 ----
+    - type: heading
+      text: "第四章 实验结果与分析"
+      level: 1
+      style: "论文标题1"
+
+    - type: heading
+      text: "4.1 实验设置"
+      level: 2
+      style: "论文标题2"
+
+    - type: paragraph
+      text: "实验使用PyTorch框架实现，在NVIDIA RTX 3090 GPU上训练。具体的超参数设置如下："
+      style: Normal
+
+    - type: list
+      list_type: bullet
+      items:
+        - text: "学习率：0.001，采用余弦退火策略"
+          level: 0
+        - text: "批量大小：128"
+          level: 0
+        - text: "训练轮数：200"
+          level: 0
+        - text: "优化器：Adam，权重衰减为1e-4"
+          level: 0
+
+    - type: heading
+      text: "4.2 实验结果"
+      level: 2
+      style: "论文标题2"
+
+    - type: paragraph
+      text: "在CIFAR-10数据集上的实验结果对比如下表所示："
+      style: Normal
+
+    - type: table
+      rows: 5
+      cols: 4
+      alignment: center
+      col_widths: [3.5, 3.0, 3.0, 3.5]
+      repeat_header: true
+      caption:
+        text: "CIFAR-10数据集上的分类结果对比"
+        category: table
+        position: above
+        chapter_prefix: true
+        chapter_level: 1
+        separator: "-"
+      cells:
+        - row: 0
+          col: 0
+          text: "方法"
+          shading: "D9E2F3"
+        - row: 0
+          col: 1
+          text: "准确率(%)"
+          shading: "D9E2F3"
+        - row: 0
+          col: 2
+          text: "参数量(M)"
+          shading: "D9E2F3"
+        - row: 0
+          col: 3
+          text: "计算量(GFLOPs)"
+          shading: "D9E2F3"
+        - row: 1
+          col: 0
+          text: "ResNet-50"
+        - row: 1
+          col: 1
+          text: "95.2"
+        - row: 1
+          col: 2
+          text: "25.6"
+        - row: 1
+          col: 3
+          text: "4.1"
+        - row: 2
+          col: 0
+          text: "SE-ResNet-50"
+        - row: 2
+          col: 1
+          text: "95.8"
+        - row: 2
+          col: 2
+          text: "28.1"
+        - row: 2
+          col: 3
+          text: "4.1"
+        - row: 3
+          col: 0
+          text: "CBAM-ResNet-50"
+        - row: 3
+          col: 1
+          text: "96.1"
+        - row: 3
+          col: 2
+          text: "28.1"
+        - row: 3
+          col: 3
+          text: "4.2"
+        - row: 4
+          col: 0
+          text: "本文方法"
+        - row: 4
+          col: 1
+          text: "96.8"
+        - row: 4
+          col: 2
+          text: "25.7"
+        - row: 4
+          col: 3
+          text: "4.1"
+
+    # ---- 结论 ----
+    - type: section
+      break_type: new_page
+
+    - type: heading
+      text: "结论"
+      level: 1
+      style: "论文标题1"
+
+    - type: paragraph
+      text: "本文提出了一种基于改进残差网络的图像分类方法，通过引入轻量级注意力机制模块，在不显著增加计算开销的前提下，有效提升了图像分类的准确率。在CIFAR-10和ImageNet数据集上的实验结果验证了该方法的有效性。"
+      style: Normal
+
+    - type: paragraph
+      text: "未来的研究工作将从以下几个方面展开：进一步优化注意力模块的结构设计，探索在更多视觉任务中的应用，以及研究模型轻量化部署方案。"
+      style: Normal
+
+    # ---- 参考文献 ----
+    - type: section
+      break_type: new_page
+
+    - type: heading
+      text: "参考文献"
+      level: 1
+      style: "论文标题1"
+
+    - type: paragraph
+      text: "[1] He K, Zhang X, Ren S, et al. Deep residual learning for image recognition[C]. CVPR, 2016: 770-778."
+      style: Normal
+
+    - type: paragraph
+      text: "[2] Hu J, Shen L, Sun G. Squeeze-and-excitation networks[C]. CVPR, 2018: 7132-7141."
+      style: Normal
+
+    - type: paragraph
+      text: "[3] Woo S, Park J, Lee J Y, et al. CBAM: Convolutional block attention module[C]. ECCV, 2018: 3-19."
+      style: Normal
+
+    - type: paragraph
+      text: "[4] Dosovitskiy A, Beyer L, Kolesnikov A, et al. An image is worth 16x16 words: Transformers for image recognition at scale[C]. ICLR, 2021."
+      style: Normal
+
+    - type: paragraph
+      text: "[5] Tan M, Le Q. EfficientNet: Rethinking model scaling for convolutional neural networks[C]. ICML, 2019: 6105-6114."
+      style: Normal
