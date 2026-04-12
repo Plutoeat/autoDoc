@@ -1,6 +1,10 @@
 version: "1.0"
 document:
   type: "legal"
+  properties:
+    title: "民事判决书"
+    author: "{{ court_name }}"
+    keywords: "民事判决;买卖合同纠纷;违约责任"
   page:
     size: "A4"
     orientation: "portrait"
@@ -306,6 +310,9 @@ document:
       text: '《中华人民共和国民法典》第五百七十七条规定："当事人一方不履行合同义务或者履行合同义务不符合约定的，应当承担继续履行、采取补救措施或者赔偿损失等违约责任。"'
       style: "法条引用"
 
+    - type: footnote
+      text: "《中华人民共和国民法典》第五百七十七条自2021年1月1日起施行，取代原《合同法》第一百零七条。"
+
     - type: "paragraph"
       text: '《中华人民共和国民法典》第五百八十四条规定："当事人一方不履行合同义务或者履行合同义务不符合约定，造成对方损失的，损失赔偿额应当相当于因违约所造成的损失。"'
       style: "法条引用"
@@ -393,6 +400,9 @@ document:
     - type: "paragraph"
       text: "附件"
       style: "附件标题"
+
+    - type: endnote
+      text: "本判决书所引用的法律条文均以2026年4月现行有效版本为准，如后续法律修订，以新法为准。"
 
     - type: "list"
       list_type: "number"

@@ -5,6 +5,12 @@ document:
   metadata:
     title: "关于开展2026年度信息安全专项检查的通知"
     doc_number: "星辰科技〔2026〕行政字第012号"
+  properties:
+    title: "关于开展2026年度信息安全专项检查的通知"
+    author: "星辰科技股份有限公司行政管理部"
+    keywords: "信息安全;专项检查;内部通知"
+  background:
+    watermark_text: "内部文件"
 
   page:
     size: A4

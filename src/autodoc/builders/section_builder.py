@@ -79,6 +79,10 @@ class SectionBuilder(BaseBuilder):
         if config.vertical_alignment:
             self._apply_vertical_alignment(section, config.vertical_alignment)
 
+        # Page number format
+        if config.page_number_format or config.page_number_start is not None:
+            self._apply_page_number_format(section, config)
+
     def _resolve_size(self, config: PageConfig) -> tuple[float, float]:
         """Resolve page width and height in cm."""
         if config.width is not None and config.height is not None:
@@ -164,3 +168,32 @@ class SectionBuilder(BaseBuilder):
         }
         val = align_map.get(v_align.lower(), "top")
         set_val(sect_pr, 'w:vAlign', val)
+
+    def _apply_page_number_format(self, section, config: PageConfig) -> None:
+        """Apply page number format and start value via XML.
+
+        Adds <w:pgNumType w:fmt="..." w:start="..."/> to the section properties.
+        """
+        sect_pr = section._sectPr
+
+        # Remove existing pgNumType
+        for old in sect_pr.findall(qn('w:pgNumType')):
+            sect_pr.remove(old)
+
+        format_map = {
+            "arabic": "decimal",
+            "roman": "lowerRoman",
+            "roman_upper": "upperRoman",
+            "letter": "lowerLetter",
+            "letter_upper": "upperLetter",
+        }
+
+        attrib = {}
+        if config.page_number_format:
+            fmt = format_map.get(config.page_number_format, "decimal")
+            attrib[qn('w:fmt')] = fmt
+        if config.page_number_start is not None:
+            attrib[qn('w:start')] = str(config.page_number_start)
+
+        if attrib:
+            sub_element(sect_pr, 'w:pgNumType', attrib)

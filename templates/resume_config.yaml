@@ -1,6 +1,10 @@
 version: "1.0"
 document:
   type: "resume"
+  properties:
+    title: "Resume - {{ full_name }}"
+    author: "{{ full_name }}"
+    keywords: "resume;software engineer;full-stack development"
   page:
     size: "A4"
     orientation: "portrait"
@@ -125,7 +129,8 @@ document:
         - text: "  |  "
         - text: "{{ location }}"
         - text: "  |  "
-        - text: "{{ linkedin }}"
+        - text: "LinkedIn Profile"
+          url: "https://linkedin.com/in/{{ linkedin }}"
 
     # Professional Summary
     - type: "heading"

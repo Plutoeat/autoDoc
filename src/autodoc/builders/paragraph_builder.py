@@ -12,6 +12,8 @@ from autodoc.units import (
 from autodoc.xml.namespaces import qn
 from autodoc.xml.helpers import sub_element, set_val
 from autodoc.xml import border_xml, text_effects_xml
+from autodoc.xml.bookmark_xml import build_bookmark_start, build_bookmark_end, build_cross_reference
+from autodoc.xml.hyperlink_xml import build_hyperlink_external, build_hyperlink_bookmark
 from autodoc.builders.base import BaseBuilder
 
 
@@ -34,9 +36,52 @@ class ParagraphBuilder(BaseBuilder):
             # Create empty paragraph, then add runs individually
             paragraph = doc.add_paragraph("", config.style if config.style != "Normal" else None)
             for run_cfg in config.runs:
-                run = paragraph.add_run(run_cfg.text)
-                if run_cfg.font:
-                    self.apply_run_format(run, run_cfg.font)
+                p_elem = paragraph._element
+
+                # --- Bookmark start ---
+                bookmark_id = None
+                if run_cfg.bookmark:
+                    from autodoc.xml.bookmark_xml import _next_bookmark_id
+                    bookmark_id = _next_bookmark_id()
+                    bm_start = build_bookmark_start(run_cfg.bookmark.name, bookmark_id)
+                    p_elem.append(bm_start)
+
+                # --- Cross-reference (replaces normal run) ---
+                if run_cfg.cross_ref:
+                    ref_elements = build_cross_reference(
+                        run_cfg.cross_ref.bookmark_name,
+                        run_cfg.cross_ref.display_text,
+                    )
+                    for elem in ref_elements:
+                        p_elem.append(elem)
+                # --- Hyperlink URL (wraps run in hyperlink element) ---
+                elif run_cfg.url:
+                    # Register the external relationship on the document part
+                    r_id = doc.doc.part.relate_to(
+                        run_cfg.url,
+                        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+                        is_external=True,
+                    )
+                    hyperlink = build_hyperlink_external(r_id, run_cfg.text)
+                    # Apply font formatting to the run inside the hyperlink
+                    if run_cfg.font:
+                        hl_runs = hyperlink.findall(qn('w:r'))
+                        if hl_runs:
+                            # Create a temporary python-docx run to apply formatting
+                            from docx.text.run import Run
+                            tmp_run = Run(hl_runs[0], paragraph)
+                            self.apply_run_format(tmp_run, run_cfg.font)
+                    p_elem.append(hyperlink)
+                else:
+                    # --- Normal run ---
+                    run = paragraph.add_run(run_cfg.text)
+                    if run_cfg.font:
+                        self.apply_run_format(run, run_cfg.font)
+
+                # --- Bookmark end ---
+                if run_cfg.bookmark and bookmark_id is not None:
+                    bm_end = build_bookmark_end(bookmark_id)
+                    p_elem.append(bm_end)
         else:
             paragraph = doc.add_paragraph(config.text or "", config.style if config.style else None)
 

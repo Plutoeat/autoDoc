@@ -11,9 +11,11 @@ dependencies = [
     "docxtpl>=0.16.0",
     "latex2mathml>=3.0",
     "lxml>=4.9",
+    "openai>=2.31.0",
 ]
 
 [project.optional-dependencies]
+ai = ["openai>=1.0"]
 dev = [
     "pytest>=7.0",
     "pytest-cov",

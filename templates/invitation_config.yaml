@@ -5,6 +5,10 @@ document:
   metadata:
     title: "2026年度科技创新峰会邀请函"
     organizer: "中国科技创新协会"
+  properties:
+    title: "2026年度科技创新峰会邀请函"
+    author: "中国科技创新协会"
+    keywords: "科技创新;峰会;邀请函;2026"
 
   page:
     size: A4

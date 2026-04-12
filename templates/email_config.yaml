@@ -5,6 +5,10 @@ document:
   metadata:
     title: "商务邮件模板"
     author: "企业行政部"
+  properties:
+    title: "关于第二季度市场推广方案的讨论"
+    author: "李助理"
+    keywords: "商务邮件;市场推广;第二季度"
 
   page:
     size: A4
@@ -215,6 +219,10 @@ document:
       style: "邮件正文"
       override:
         space_before: 8
+
+    - type: hyperlink
+      text: "点击此处在线查看推广方案详细文档"
+      url: "https://docs.example.com/marketing/q2-plan"
 
     # ---- 结尾 ----
     - type: paragraph

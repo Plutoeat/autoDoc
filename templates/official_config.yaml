@@ -5,6 +5,10 @@ document:
   metadata:
     title: "关于加强网络安全管理工作的通知"
     doc_number: "国信办发〔2026〕15号"
+  properties:
+    title: "关于加强网络安全管理工作的通知"
+    author: "国家互联网信息办公室"
+    keywords: "网络安全;管理工作;公文通知"
 
   page:
     size: A4
@@ -16,6 +20,8 @@ document:
       right: 2.6
       header_distance: 2.0
       footer_distance: 1.8
+    page_number_format: "arabic"
+    page_number_start: 1
 
   cover:
     show_header: false

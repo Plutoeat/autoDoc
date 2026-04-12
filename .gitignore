@@ -148,3 +148,6 @@ dmypy.json
 # OS
 .DS_Store
 Thumbs.db
+
+# AI config (contains API keys)
+.autodoc/

@@ -17,6 +17,8 @@ document:
   footer: HeaderFooterConfig
   cover: CoverConfig
   toc: TocConfig
+  properties: DocumentProperties
+  background: PageBackgroundConfig
   metadata: dict
 ```
 
@@ -37,6 +39,8 @@ document:
 | `footer` | HeaderFooterConfig \| null | `null` | 页脚配置 |
 | `cover` | CoverConfig \| null | `null` | 封面页配置 |
 | `toc` | TocConfig \| null | `null` | 目录配置 |
+| `properties` | DocumentProperties \| null | `null` | 文档属性（标题、作者、关键词等） |
+| `background` | PageBackgroundConfig \| null | `null` | 页面背景配置（颜色、水印） |
 | `metadata` | dict | `{}` | 文档元数据（自定义键值对，如 title、author、date 等） |
 
 ---
@@ -61,6 +65,8 @@ page:
   page_borders: null
   line_numbers: null
   vertical_alignment: null
+  page_number_format: null
+  page_number_start: null
 ```
 
 | 字段 | 类型 | 默认值 | 说明 |
@@ -75,6 +81,8 @@ page:
 | `page_borders` | BorderSetConfig \| null | `null` | 页面边框配置 |
 | `line_numbers` | LineNumberConfig \| null | `null` | 行号配置 |
 | `vertical_alignment` | string \| null | `null` | 页面垂直对齐方式：`top`、`center`、`bottom`、`both` |
+| `page_number_format` | string \| null | `null` | 页码格式：`arabic`、`roman`、`roman_upper`、`letter`、`letter_upper` |
+| `page_number_start` | int \| null | `null` | 起始页码编号 |
 
 ### 预设纸张大小
 
@@ -335,7 +343,7 @@ tab_stops:
 
 内容块通过 `type` 字段区分类型。所有内容块放在 `document.content` 列表中，按顺序渲染。
 
-支持的类型：`paragraph`、`heading`、`image`、`table`、`formula`、`list`、`break`、`section`、`toc_insert`。
+支持的类型：`paragraph`、`heading`、`image`、`table`、`formula`、`list`、`break`、`section`、`toc_insert`、`footnote`、`endnote`、`hyperlink`、`textbox`、`comment`。
 
 ### paragraph — 段落
 
@@ -372,6 +380,9 @@ runs:
 | `text` | string | **必填** | Run 文本内容 |
 | `font` | FontConfig \| null | `null` | 字体格式覆盖 |
 | `type` | string \| null | `null` | 特殊 run 类型（如 `cross_ref` 交叉引用） |
+| `bookmark` | BookmarkConfig \| null | `null` | 在此 Run 位置放置一个书签锚点 |
+| `cross_ref` | CrossRefConfig \| null | `null` | 插入对书签的交叉引用 |
+| `url` | string \| null | `null` | 将此 Run 设置为超链接（外部 URL） |
 
 ### heading — 标题
 
@@ -635,6 +646,144 @@ cells:
 
 在内容块中放置 `toc_insert` 后，autoDoc 将在该位置插入目录。需要同时配置 `document.toc` 才能生效。
 
+### footnote — 脚注
+
+```yaml
+- type: "footnote"
+  text: "这是一条脚注内容"
+  style: null
+```
+
+| 字段 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `type` | `"footnote"` | — | 固定值 |
+| `text` | string | **必填** | 脚注文本内容 |
+| `style` | string \| null | `null` | 脚注段落样式 |
+
+### endnote — 尾注
+
+```yaml
+- type: "endnote"
+  text: "这是一条尾注内容"
+  style: null
+```
+
+| 字段 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `type` | `"endnote"` | — | 固定值 |
+| `text` | string | **必填** | 尾注文本内容 |
+| `style` | string \| null | `null` | 尾注段落样式 |
+
+### hyperlink — 超链接
+
+```yaml
+- type: "hyperlink"
+  text: "点击访问"
+  url: "https://example.com"
+  bookmark: null
+  style: null
+  font: null
+```
+
+| 字段 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `type` | `"hyperlink"` | — | 固定值 |
+| `text` | string | **必填** | 超链接显示文本 |
+| `url` | string \| null | `null` | 外部 URL。与 `bookmark` 二选一 |
+| `bookmark` | string \| null | `null` | 内部书签名称（跳转到文档内锚点）。与 `url` 二选一 |
+| `style` | string \| null | `null` | 超链接段落样式 |
+| `font` | FontConfig \| null | `null` | 超链接字体配置 |
+
+### textbox — 浮动文本框
+
+```yaml
+- type: "textbox"
+  text: "文本框内容"
+  width: 5.0
+  height: 3.0
+  position: null
+  border: null
+  shading: null
+  font: null
+  paragraph: null
+```
+
+| 字段 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `type` | `"textbox"` | — | 固定值 |
+| `text` | string | `""` | 文本框内容 |
+| `width` | float | `5.0` | 文本框宽度（cm） |
+| `height` | float | `3.0` | 文本框高度（cm） |
+| `position` | ImagePositionConfig \| null | `null` | 浮动位置配置（复用图片位置模型） |
+| `border` | BorderConfig \| null | `null` | 文本框边框 |
+| `shading` | string \| null | `null` | 背景色（hex 值） |
+| `font` | FontConfig \| null | `null` | 文本框字体配置 |
+| `paragraph` | ParagraphFormatConfig \| null | `null` | 文本框段落格式 |
+
+### comment — 批注
+
+```yaml
+- type: "comment"
+  text: "被批注的文本"
+  comment: "这是批注内容"
+  author: "审核人"
+  date: null
+```
+
+| 字段 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `type` | `"comment"` | — | 固定值 |
+| `text` | string | **必填** | 被批注的文本内容 |
+| `comment` | string | **必填** | 批注内容 |
+| `author` | string | `""` | 批注作者 |
+| `date` | string \| null | `null` | 批注日期（ISO 格式） |
+
+---
+
+## 文档属性 (DocumentProperties)
+
+```yaml
+properties:
+  title: "文档标题"
+  author: "作者"
+  subject: "主题"
+  keywords: "关键词1, 关键词2"
+  company: "公司名称"
+  category: "分类"
+  description: "文档描述"
+```
+
+| 字段 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `title` | string \| null | `null` | 文档标题 |
+| `author` | string \| null | `null` | 文档作者 |
+| `subject` | string \| null | `null` | 文档主题 |
+| `keywords` | string \| null | `null` | 关键词（逗号分隔） |
+| `company` | string \| null | `null` | 公司/机构名称 |
+| `category` | string \| null | `null` | 文档分类 |
+| `description` | string \| null | `null` | 文档描述 |
+
+---
+
+## 页面背景 (PageBackgroundConfig)
+
+```yaml
+background:
+  color: "F0F0F0"
+  watermark_text: "机密"
+  watermark_font: "宋体"
+  watermark_color: "C0C0C0"
+  watermark_rotation: -45
+```
+
+| 字段 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `color` | string \| null | `null` | 页面背景色（hex 值） |
+| `watermark_text` | string \| null | `null` | 水印文字 |
+| `watermark_font` | string | `"宋体"` | 水印字体 |
+| `watermark_color` | string | `"C0C0C0"` | 水印颜色（hex 值） |
+| `watermark_rotation` | int | `-45` | 水印旋转角度（度） |
+
 ---
 
 ## 题注 (CaptionConfig)
@@ -860,6 +1009,8 @@ toc:
   depth: 3
   show_page_numbers: true
   hyperlinks: true
+  figure_toc: false
+  table_toc: false
 ```
 
 | 字段 | 类型 | 默认值 | 说明 |
@@ -869,6 +1020,8 @@ toc:
 | `depth` | int | `3` | 目录深度（包含到第几级标题，1-9） |
 | `show_page_numbers` | bool | `true` | 是否显示页码 |
 | `hyperlinks` | bool | `true` | 是否添加超链接（点击跳转） |
+| `figure_toc` | bool | `false` | 是否生成图片目录 |
+| `table_toc` | bool | `false` | 是否生成表格目录 |
 
 ---
 

@@ -46,3 +46,35 @@ class TocBuilder(BaseBuilder):
         # Append all field runs to the paragraph
         for run_elem in toc_field_runs:
             toc_para._element.append(run_elem)
+
+        # Table of Figures
+        if config.figure_toc:
+            self._build_caption_toc(doc, "Figure", "图目录")
+
+        # Table of Tables
+        if config.table_toc:
+            self._build_caption_toc(doc, "Table", "表目录")
+
+    def _build_caption_toc(self, doc, category: str, title: str) -> None:
+        """Build a table of figures/tables TOC using field code.
+
+        Args:
+            doc: The AutoDocDocument.
+            category: Caption category name (e.g. 'Figure', 'Table').
+            title: Title to display above the TOC.
+        """
+        from docx.enum.text import WD_PARAGRAPH_ALIGNMENT
+
+        # Add title
+        title_para = doc.add_paragraph(title)
+        title_para.alignment = WD_PARAGRAPH_ALIGNMENT.CENTER
+
+        # Build caption TOC field: TOC \c "Category"
+        instruction = f' TOC \\c "{category}" '
+        caption_toc_runs = field_xml.build_field_complex(
+            instruction, placeholder=f"[{title}]"
+        )
+
+        toc_para = doc.add_paragraph()
+        for run_elem in caption_toc_runs:
+            toc_para._element.append(run_elem)

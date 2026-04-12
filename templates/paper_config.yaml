@@ -6,6 +6,10 @@ document:
     title: "基于深度学习的图像分类方法研究"
     author: "张三"
     date: "2026年4月"
+  properties:
+    title: "基于深度学习的图像分类方法研究"
+    author: "张三"
+    keywords: "深度学习;图像分类;卷积神经网络;注意力机制;残差网络"
 
   page:
     size: A4
@@ -118,6 +122,8 @@ document:
     depth: 3
     show_page_numbers: true
     hyperlinks: true
+    figure_toc: true
+    table_toc: true
 
   styles:
     - name: "论文标题1"
@@ -327,6 +333,9 @@ document:
     - type: paragraph
       text: "近年来，深度学习特别是卷积神经网络的发展为图像分类带来了革命性的突破。从AlexNet到VGG，再到ResNet和EfficientNet，网络结构不断演进，分类性能持续提升。"
       style: Normal
+
+    - type: footnote
+      text: "卷积神经网络（CNN）最早由LeCun等人于1998年提出，最初用于手写数字识别任务。"
 
     - type: heading
       text: "1.2 国内外研究现状"
@@ -623,9 +632,9 @@ document:
       level: 1
       style: "论文标题1"
 
-    - type: paragraph
+    - type: hyperlink
       text: "[1] He K, Zhang X, Ren S, et al. Deep residual learning for image recognition[C]. CVPR, 2016: 770-778."
-      style: Normal
+      url: "https://arxiv.org/abs/1512.03385"
 
     - type: paragraph
       text: "[2] Hu J, Shen L, Sun G. Squeeze-and-excitation networks[C]. CVPR, 2018: 7132-7141."

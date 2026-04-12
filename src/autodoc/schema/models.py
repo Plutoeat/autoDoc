@@ -65,6 +65,8 @@ class PageConfig(BaseModel):
     page_borders: BorderSetConfig | None = None
     line_numbers: LineNumberConfig | None = None
     vertical_alignment: str | None = None
+    page_number_format: str | None = None  # "arabic" | "roman" | "roman_upper" | "letter" | "letter_upper"
+    page_number_start: int | None = None  # Starting page number
 
 
 # ---------------------------------------------------------------------------
@@ -169,11 +171,25 @@ class StyleConfig(BaseModel):
 # Content blocks
 # ---------------------------------------------------------------------------
 
+class BookmarkConfig(BaseModel):
+    """A bookmark (anchor point for cross-references)."""
+    name: str  # Unique bookmark name
+
+
+class CrossRefConfig(BaseModel):
+    """Cross-reference to a bookmark."""
+    bookmark_name: str  # Target bookmark name
+    display_text: str = ""  # What to show (if empty, shows bookmark content)
+
+
 class RunConfig(BaseModel):
     """A single text run inside a paragraph."""
-    text: str
+    text: str = ""
     font: FontConfig | None = None
     type: str | None = None          # optional, for cross_ref etc.
+    bookmark: BookmarkConfig | None = None  # Place a bookmark here
+    cross_ref: CrossRefConfig | None = None  # Insert cross-reference
+    url: str | None = None  # Make this run a hyperlink
 
 
 class CaptionConfig(BaseModel):
@@ -348,6 +364,61 @@ class TocInsertBlock(BaseModel):
     type: Literal["toc_insert"] = "toc_insert"
 
 
+class FootnoteBlock(BaseModel):
+    """Footnote reference inserted in text."""
+    type: Literal["footnote"] = "footnote"
+    text: str  # The footnote text content
+    style: str | None = None
+
+
+class EndnoteBlock(BaseModel):
+    """Endnote reference inserted in text."""
+    type: Literal["endnote"] = "endnote"
+    text: str
+    style: str | None = None
+
+
+class HyperlinkBlock(BaseModel):
+    """Hyperlink to URL or internal bookmark."""
+    type: Literal["hyperlink"] = "hyperlink"
+    text: str  # Display text
+    url: str | None = None  # External URL
+    bookmark: str | None = None  # Internal bookmark name
+    style: str | None = None
+    font: FontConfig | None = None
+
+
+class TextBoxBlock(BaseModel):
+    """Floating text box."""
+    type: Literal["textbox"] = "textbox"
+    text: str = ""
+    width: float = 5.0  # cm
+    height: float = 3.0  # cm
+    position: ImagePositionConfig | None = None  # Reuse image positioning
+    border: BorderConfig | None = None
+    shading: str | None = None  # Background color hex
+    font: FontConfig | None = None
+    paragraph: ParagraphFormatConfig | None = None
+
+
+class CommentBlock(BaseModel):
+    """Comment/annotation on text."""
+    type: Literal["comment"] = "comment"
+    text: str  # The text being commented on
+    comment: str  # The comment content
+    author: str = ""
+    date: str | None = None  # ISO format
+
+
+class PageBackgroundConfig(BaseModel):
+    """Page background color or watermark text."""
+    color: str | None = None  # Hex background color
+    watermark_text: str | None = None
+    watermark_font: str = "宋体"
+    watermark_color: str = "C0C0C0"
+    watermark_rotation: int = -45
+
+
 # Discriminated union of all content block types
 ContentBlock = Annotated[
     Union[
@@ -360,6 +431,11 @@ ContentBlock = Annotated[
         BreakBlock,
         SectionBlock,
         TocInsertBlock,
+        FootnoteBlock,
+        EndnoteBlock,
+        HyperlinkBlock,
+        TextBoxBlock,
+        CommentBlock,
     ],
     Field(discriminator="type"),
 ]
@@ -465,6 +541,23 @@ class TocConfig(BaseModel):
     depth: int = 3
     show_page_numbers: bool = True
     hyperlinks: bool = True
+    figure_toc: bool = False  # Generate table of figures
+    table_toc: bool = False   # Generate table of tables
+
+
+# ---------------------------------------------------------------------------
+# Document properties
+# ---------------------------------------------------------------------------
+
+class DocumentProperties(BaseModel):
+    """Core document properties (title, author, etc.)."""
+    title: str | None = None
+    author: str | None = None
+    subject: str | None = None
+    keywords: str | None = None
+    company: str | None = None
+    category: str | None = None
+    description: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -483,6 +576,8 @@ class DocumentSpec(BaseModel):
     footer: HeaderFooterConfig | None = None
     cover: CoverConfig | None = None
     toc: TocConfig | None = None
+    background: PageBackgroundConfig | None = None
+    properties: DocumentProperties | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 

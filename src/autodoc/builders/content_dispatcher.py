@@ -15,6 +15,10 @@ from autodoc.builders.formula_builder import FormulaBuilder
 from autodoc.builders.break_builder import BreakBuilder
 from autodoc.builders.toc_builder import TocBuilder
 from autodoc.builders.section_builder import SectionBuilder
+from autodoc.builders.footnote_builder import FootnoteBuilder
+from autodoc.builders.hyperlink_builder import HyperlinkBuilder
+from autodoc.builders.textbox_builder import TextBoxBuilder
+from autodoc.builders.comment_builder import CommentBuilder
 
 
 class ContentDispatcher(BaseBuilder):
@@ -29,6 +33,10 @@ class ContentDispatcher(BaseBuilder):
         self._break_builder = BreakBuilder()
         self._toc_builder = TocBuilder()
         self._section_builder = SectionBuilder()
+        self._footnote_builder = FootnoteBuilder()
+        self._hyperlink_builder = HyperlinkBuilder()
+        self._textbox_builder = TextBoxBuilder()
+        self._comment_builder = CommentBuilder()
 
     def dispatch(self, context: BuildContext, block) -> None:
         """Dispatch a content block to its appropriate builder.
@@ -66,6 +74,21 @@ class ContentDispatcher(BaseBuilder):
 
         elif block_type == "toc_insert":
             self._build_toc_insert(context, block)
+
+        elif block_type == "footnote":
+            self._footnote_builder.build_footnote(context, block)
+
+        elif block_type == "endnote":
+            self._footnote_builder.build_endnote(context, block)
+
+        elif block_type == "hyperlink":
+            self._hyperlink_builder.build(context, block)
+
+        elif block_type == "textbox":
+            self._textbox_builder.build(context, block)
+
+        elif block_type == "comment":
+            self._comment_builder.build(context, block)
 
     def _build_heading(self, context: BuildContext, block: HeadingBlock) -> None:
         """Build a heading using ParagraphBuilder with heading style.

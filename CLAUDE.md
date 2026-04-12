@@ -47,8 +47,8 @@ CLI (click)  →  DocumentEngine  →  Pipeline  →  Builders  →  .docx
 - **`schema/`** — Pydantic v2 models for YAML validation (`models.py`), loader (`loader.py`), validators, defaults
 - **`units/`** — Unit conversions: Chinese font sizes (小四→12pt), alignment, spacing, underline, color, cm/pt/emu
 - **`core/`** — `DocumentEngine` (orchestrator), `BuildContext` (shared state), `AutoDocDocument` (python-docx wrapper), `Pipeline`
-- **`builders/`** — 14 stateless builders + `ContentDispatcher` that routes content blocks by type
-- **`xml/`** — Direct OOXML manipulation via lxml for features beyond python-docx: floating images (DrawingML), OMML formulas, borders, numbering, field codes, captions, watermarks
+- **`builders/`** — 19 stateless builders + `ContentDispatcher` that routes content blocks by type. Includes footnote_builder, hyperlink_builder, textbox_builder, comment_builder, background_builder
+- **`xml/`** — Direct OOXML manipulation via lxml for features beyond python-docx: floating images (DrawingML), OMML formulas, borders, numbering, field codes, captions, watermarks, footnotes (footnote_xml), bookmarks (bookmark_xml), hyperlinks (hyperlink_xml), textboxes (textbox_xml), comments (comment_xml), page backgrounds (background_xml)
 - **`template/`** — Jinja2 engine (docxtpl wrapper), filters, context loading, template inheritance
 - **`plugins/`** — Plugin system: ABC base classes, entry_points discovery, built-in templates (论文, report), watermark post-processor
 - **`resources/`** — MML2OMML.xsl (XSLT for formula conversion)
@@ -63,7 +63,11 @@ CLI (click)  →  DocumentEngine  →  Pipeline  →  Builders  →  .docx
 
 ### Build pipeline order
 
-styles → page setup → cover → header/footer → content blocks (with captions) → TOC
+styles → page setup → background → properties → cover → header/footer → content blocks (with captions, footnotes, hyperlinks, textboxes, comments) → footnote finalization → TOC
+
+### AI multi-stage pipeline
+
+The AI feature uses a 4-stage pipeline (setup → structure → content → control) with stage transition signals (setup_done, structure_done, content_done). Full Pydantic JSON Schemas are preserved for each tool (no simplification). See `src/autodoc/ai/tools.py`.
 
 ## Plugin system
 

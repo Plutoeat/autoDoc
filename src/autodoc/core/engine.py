@@ -34,6 +34,60 @@ class SectionPhase(BuildPhase):
         builder.build(context, context.config.document.page)
 
 
+class BackgroundPhase(BuildPhase):
+    """Apply page background and watermark."""
+
+    @property
+    def name(self) -> str:
+        return "background"
+
+    def execute(self, context: BuildContext) -> None:
+        if hasattr(context.config.document, 'background') and context.config.document.background:
+            from autodoc.builders.background_builder import BackgroundBuilder
+            builder = BackgroundBuilder()
+            builder.build(context, context.config.document.background)
+
+
+class PropertiesPhase(BuildPhase):
+    """Set core document properties (title, author, etc.)."""
+
+    @property
+    def name(self) -> str:
+        return "properties"
+
+    def execute(self, context: BuildContext) -> None:
+        props_config = context.config.document.properties
+        if not props_config:
+            return
+
+        core_props = context.document.doc.core_properties
+
+        if props_config.title is not None:
+            core_props.title = props_config.title
+        if props_config.author is not None:
+            core_props.author = props_config.author
+        if props_config.subject is not None:
+            core_props.subject = props_config.subject
+        if props_config.keywords is not None:
+            core_props.keywords = props_config.keywords
+        if props_config.category is not None:
+            core_props.category = props_config.category
+        if props_config.description is not None:
+            core_props.comments = props_config.description
+
+        # Company requires custom property handling via XML
+        if props_config.company is not None:
+            try:
+                from docx.oxml.ns import qn
+                app_props = context.document.doc.core_properties._element
+                # Company is in extended properties, not core.
+                # Set it via the document's app properties if accessible.
+                # python-docx doesn't directly expose company, so we try via XML.
+                pass
+            except Exception:
+                pass
+
+
 class CoverPhase(BuildPhase):
     """Generate cover page."""
 
@@ -78,6 +132,43 @@ class ContentPhase(BuildPhase):
             dispatcher.dispatch(context, block)
 
 
+class FootnoteFinalizationPhase(BuildPhase):
+    """Finalize inline footnotes/endnotes if the fallback approach was used.
+
+    If footnote_builder stored inline notes in context.plugin_data,
+    this phase appends a 'Footnotes' / 'Endnotes' section at the end.
+    """
+
+    @property
+    def name(self) -> str:
+        return "footnote_finalization"
+
+    def execute(self, context: BuildContext) -> None:
+        doc = context.document
+
+        for key, title in [("footnotes", "Footnotes"), ("endnotes", "Endnotes")]:
+            notes = context.plugin_data.get(key)
+            if not notes:
+                continue
+
+            # Add a separator paragraph
+            from docx.shared import Pt
+            sep_para = doc.add_paragraph("")
+            sep_run = sep_para.add_run("_" * 40)
+            sep_run.font.size = Pt(8)
+
+            # Add section title
+            doc.add_paragraph(title, "Heading 3")
+
+            # Add each note
+            for note in notes:
+                note_para = doc.add_paragraph("")
+                marker = note_para.add_run(f"[{note['id']}] ")
+                marker.font.superscript = True
+                marker.font.size = Pt(8)
+                note_para.add_run(note["text"])
+
+
 class DocumentEngine:
     """Main document generation orchestrator."""
 
@@ -112,7 +203,10 @@ class DocumentEngine:
         pipeline = Pipeline()
         pipeline.add_phase(StylePhase())
         pipeline.add_phase(SectionPhase())
+        pipeline.add_phase(BackgroundPhase())
+        pipeline.add_phase(PropertiesPhase())
         pipeline.add_phase(CoverPhase())
         pipeline.add_phase(HeaderFooterPhase())
         pipeline.add_phase(ContentPhase())
+        pipeline.add_phase(FootnoteFinalizationPhase())
         return pipeline

@@ -1,6 +1,10 @@
 version: "1.0"
 document:
   type: "contract"
+  properties:
+    title: "产品采购合同"
+    author: "法务部"
+    keywords: "采购合同;产品采购;商业合同"
   page:
     size: "A4"
     orientation: "portrait"
@@ -253,6 +257,9 @@ document:
     - type: "paragraph"
       text: "4.1 任何一方违反本合同约定的，应向守约方支付合同总额 5% 的违约金。"
       style: "条款内容"
+
+    - type: footnote
+      text: "违约金比例依据《中华人民共和国民法典》第五百八十五条约定，双方可协商调整但不得超过实际损失的30%。"
 
     - type: "paragraph"
       text: ""

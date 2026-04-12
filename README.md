@@ -11,11 +11,20 @@ YAML 驱动的 Word 文档生成框架。通过 YAML 配置文件定义文档结
 - **公式**：LaTeX → OMML（Word 原生公式格式）
 - **列表**：编号/项目符号/多级列表、自定义编号格式、编号重启
 - **题注与编号**：图/表/公式自动编号、章节前缀、交叉引用
+- **脚注/尾注**：正文中插入脚注和尾注引用，自动编号
+- **超链接**：外部 URL 和内部书签链接
+- **文本框**：浮动文本框（位置、尺寸、边框、底纹）
+- **批注**：文档审阅批注（作者、日期、内容）
+- **书签/交叉引用**：Run 级别书签锚点和交叉引用
+- **文档属性**：标题、作者、关键词、公司、分类、描述
+- **页面背景/水印**：页面背景色和水印文字
+- **页码格式**：支持阿拉伯数字、罗马数字、字母等页码格式，支持起始页码
 - **页眉页脚**：自定义内容、页码、首页/奇偶页不同、页眉线
 - **封面页**：logo、标题、信息字段表格、分隔线
-- **目录**：自动生成 TOC 域代码
+- **目录**：自动生成 TOC 域代码，支持图表目录
 - **插件系统**：entry_points 发现机制，可扩展模板和后处理器
 - **CLI**：基于 click 的命令行工具
+- **AI 智能生成**：自然语言描述 → 多阶段 Function Calling 管线 → 合法 YAML（支持 OpenAI 兼容 API）
 
 ## 安装
 
@@ -130,7 +139,30 @@ uv run autodoc generate CONFIG -o OUTPUT   # 从 YAML 生成文档
 uv run autodoc render TEMPLATE CONTEXT -o OUTPUT  # Jinja2 模板渲染
 uv run autodoc validate CONFIG     # 校验 YAML 配置
 uv run autodoc init NAME [--type TYPE]     # 创建配置骨架
+uv run autodoc ai "描述" -o CONFIG         # AI 自然语言生成配置
+uv run autodoc ai-config --show            # 管理 AI 配置
 ```
+
+### AI 智能生成（可选）
+
+```bash
+# 安装 AI 依赖
+uv add openai
+
+# 配置 API（支持任何 OpenAI 兼容 API）
+uv run autodoc ai-config --set-api-key sk-xxx --set-model gpt-4o
+
+# 自然语言生成配置
+uv run autodoc ai "A4论文，黑体三号一级标题居中，宋体小四正文首行缩进" -o paper.yaml
+
+# 在已有配置上增量修改
+uv run autodoc ai "把页眉改成红色仿宋" --input paper.yaml -o paper.yaml
+
+# 生成配置并直接输出 docx
+uv run autodoc ai "英文简历" -o resume.yaml --generate resume.docx
+```
+
+AI 通过多阶段 Function Calling 管线（setup -> structure -> content -> control）约束输出，完整保留每个工具的 JSON Schema，保证生成的 YAML 始终合法。无法实现的需求会如实报告。详见 [AI 文档](docs/ai.md)。
 
 ## 文档
 
@@ -144,6 +176,7 @@ uv run autodoc init NAME [--type TYPE]     # 创建配置骨架
 | [引擎架构](docs/engine.md) | 构建管线、Builders、XML 层 |
 | [Jinja2 模板引擎](docs/template-engine.md) | Mode 2 渲染、语法、过滤器、模板继承 |
 | [插件开发指南](docs/plugins.md) | 自定义模板插件、后处理器、注册方式 |
+| [AI 智能生成](docs/ai.md) | 自然语言生成配置、Function Calling、兼容模型 |
 
 ## 项目结构
 

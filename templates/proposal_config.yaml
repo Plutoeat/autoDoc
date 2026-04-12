@@ -1,6 +1,10 @@
 version: "1.0"
 document:
   type: "proposal"
+  properties:
+    title: "Project Proposal"
+    author: "{{ author }}"
+    keywords: "project proposal;{{ company_name }};{{ project_name }}"
   page:
     size: "Letter"
     orientation: "portrait"
@@ -195,6 +199,7 @@ document:
     title: "Table of Contents"
     depth: 3
     hyperlinks: true
+    figure_toc: true
 
   content:
     # TOC
@@ -399,3 +404,7 @@ document:
     - type: "paragraph"
       text: "For questions or discussion, please contact {{ author }} at {{ author_email }}."
       style: "Normal"
+
+    - type: hyperlink
+      text: "View project documentation and resources online"
+      url: "https://docs.example.com/projects/{{ project_name }}"
